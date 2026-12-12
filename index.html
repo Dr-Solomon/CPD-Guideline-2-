@@ -1,0 +1,2942 @@
+Eka kotebe Hospital CPD Guidelines
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethiopia MoH CPD Regulatory &amp; Implementation Portal</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (100% SELF-CONTAINED)
+       ========================================================================== */
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      /* Ethiopian MoH Regulatory & Clinical Palette */
+      --brand-primary: #0f4c81;
+      --brand-primary-hover: #0a365c;
+      --brand-primary-soft: rgba(15, 76, 129, 0.10);
+      --brand-accent: #0d9488;
+      --brand-accent-soft: rgba(13, 148, 136, 0.12);
+      --brand-gold: #b45309;
+      --brand-gold-soft: rgba(180, 83, 9, 0.12);
+
+      /* Light Mode Surface Tokens */
+      --bg-app: #f3f6fa;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-table-head: #eef3f8;
+      --bg-table-stripe: #f9fbfd;
+      --bg-callout: #f0f7ff;
+      --bg-callout-border: #0f4c81;
+
+      /* Inward-Curved High-Contrast Search & Form Input Tokens */
+      --input-bg: #ffffff;
+      --input-text: #0f172a;
+      --input-placeholder: #64748b;
+      --input-border: #cbd5e1;
+      --input-focus-border: #0f4c81;
+      --input-inner-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08), inset 0 0 0 1px rgba(15, 23, 42, 0.02);
+
+      /* Text & Border Tokens */
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* Search Highlight & Status Tokens */
+      --highlight-bg: #fef08a;
+      --highlight-text: #0f172a;
+      --highlight-active-bg: #ea580c;
+      --highlight-active-text: #ffffff;
+
+      /* Layout & Motion */
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --brand-primary: #38bdf8;
+      --brand-primary-hover: #7dd3fc;
+      --brand-primary-soft: rgba(56, 189, 248, 0.14);
+      --brand-accent: #2dd4bf;
+      --brand-accent-soft: rgba(45, 212, 191, 0.14);
+      --brand-gold: #fbbf24;
+      --brand-gold-soft: rgba(251, 191, 36, 0.14);
+
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-alt: #162033;
+      --bg-elevated: #1e293b;
+      --bg-table-head: #1a263c;
+      --bg-table-stripe: #131c2e;
+      --bg-callout: rgba(56, 189, 248, 0.08);
+      --bg-callout-border: #38bdf8;
+
+      --input-bg: #0f172a;
+      --input-text: #f8fafc;
+      --input-placeholder: #94a3b8;
+      --input-border: #334155;
+      --input-focus-border: #38bdf8;
+      --input-inner-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #1e293b;
+      --border-strong: #334155;
+
+      --highlight-bg: rgba(250, 204, 21, 0.28);
+      --highlight-text: #fef08a;
+      --highlight-active-bg: #ea580c;
+      --highlight-active-text: #ffffff;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & NON-OVERLAPPING DOCUMENT FLOW
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth);
+    }
+
+    /* Normal-flow header: never overlaps or clips document text */
+    .top-header {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      z-index: 5;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .emblem-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.32rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-titles p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      border-color: var(--brand-primary);
+      background-color: var(--brand-primary-soft);
+      color: var(--brand-primary);
+    }
+
+    .action-btn[aria-expanded="true"] {
+      border-color: var(--brand-primary);
+      background-color: var(--brand-primary-soft);
+      color: var(--brand-primary);
+    }
+
+    /* Prominent 3-Guideline Switcher */
+    .doc-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .doc-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 11px 14px;
+      min-height: 60px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+      overflow: hidden;
+    }
+
+    .doc-tab:hover {
+      border-color: var(--brand-primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-tab[aria-selected="true"] {
+      background-color: var(--brand-primary-soft);
+      border-color: var(--brand-primary);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 1px var(--brand-primary), var(--shadow-sm);
+    }
+
+    .doc-tab-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .doc-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .doc-tab[aria-selected="true"] .doc-badge {
+      background-color: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .doc-tab[aria-selected="true"] .doc-badge {
+      color: #0b1120;
+    }
+
+    .doc-kbd {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .doc-tab-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .doc-tab-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .doc-active-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-smooth);
+    }
+
+    .doc-tab[aria-selected="true"] .doc-active-bar {
+      transform: scaleX(1);
+    }
+
+    /* Inward-Curved High-Contrast Search Control Bar */
+    .search-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .inward-search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--input-placeholder);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .inward-input {
+      width: 100%;
+      height: 44px;
+      padding: 10px 84px 10px 42px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--input-text);
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 22px;
+      box-shadow: var(--input-inner-shadow);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .inward-input::placeholder {
+      color: var(--input-placeholder);
+    }
+
+    .inward-input:focus {
+      border-color: var(--input-focus-border);
+      box-shadow: var(--input-inner-shadow), 0 0 0 3px var(--brand-primary-soft);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .search-clear-btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .search-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      min-height: 40px;
+      flex-wrap: wrap;
+    }
+
+    .search-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .search-nav-btn:hover:not(:disabled) {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .search-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       3. WORKSPACE GRID: RELIABLE TOC DROPDOWN PANEL + FULL CONTENT STAGE
+       ========================================================================== */
+    .workspace {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+      display: grid;
+      grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .workspace.toc-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .toc-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .workspace.toc-collapsed .toc-panel {
+      display: none;
+    }
+
+    .toc-header {
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toc-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toc-title-row h2 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .toc-progress-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .toc-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-accent), var(--brand-primary));
+      border-radius: var(--radius-pill);
+      transition: width var(--transition-smooth);
+    }
+
+    .toc-filter-input {
+      width: 100%;
+      height: 36px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--input-text);
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 18px;
+      box-shadow: var(--input-inner-shadow);
+      outline: none;
+    }
+
+    .toc-filter-input:focus {
+      border-color: var(--input-focus-border);
+    }
+
+    .toc-doc-group {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .toc-doc-group:last-child {
+      border-bottom: none;
+    }
+
+    .toc-doc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: none;
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .toc-doc-trigger:hover {
+      background-color: var(--brand-primary-soft);
+      color: var(--brand-primary);
+    }
+
+    .toc-doc-trigger.is-current-doc {
+      background-color: var(--brand-primary-soft);
+      color: var(--brand-primary);
+    }
+
+    .toc-chevron {
+      font-size: 0.78rem;
+      transition: transform var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .toc-doc-trigger[aria-expanded="false"] .toc-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .toc-group-items {
+      padding: 6px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background-color: var(--bg-surface);
+    }
+
+    .toc-group-items.collapsed {
+      display: none;
+    }
+
+    .toc-list {
+      max-height: 560px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      line-height: 1.35;
+      border-left: 3px solid transparent;
+      transition: all var(--transition-fast);
+      overflow-wrap: anywhere;
+    }
+
+    .toc-link:hover {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+    }
+
+    .toc-link.active {
+      background-color: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      font-weight: 700;
+      border-left-color: var(--brand-primary);
+    }
+
+    .toc-link.read-section::after {
+      content: "✓";
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      flex-shrink: 0;
+    }
+
+    .toc-empty-msg {
+      padding: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Active Guideline Container: Always visible in normal flow */
+    .doc-stage {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+      min-width: 0;
+    }
+
+    .doc-hero {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--brand-primary);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .doc-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .meta-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--brand-primary-soft);
+      color: var(--brand-primary);
+    }
+
+    .meta-chip.accent {
+      background-color: var(--brand-accent-soft);
+      color: var(--brand-accent);
+    }
+
+    .doc-hero h2 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.4vw, 1.68rem);
+      line-height: 1.25;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .doc-hero p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* Section Cards with generous scroll-margin-top */
+    .section-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 28px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .section-card.search-hit {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 1px var(--brand-accent-soft), var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .bookmark-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      min-height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .bookmark-btn:hover,
+    .bookmark-btn.bookmarked {
+      background: var(--brand-gold-soft);
+      border-color: var(--brand-gold);
+      color: var(--brand-gold);
+    }
+
+    .sub-block {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-subtle);
+      scroll-margin-top: 28px;
+    }
+
+    .sub-block h4 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+
+    .sub-block h5 {
+      margin: 12px 0 6px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout {
+      margin: 12px 0;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-callout);
+      border-left: 4px solid var(--bg-callout-border);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .callout strong {
+      color: var(--text-primary);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .stat-value {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    table.cpd-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.86rem;
+    }
+
+    table.cpd-table thead th {
+      background-color: var(--bg-table-head);
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border-strong);
+      vertical-align: top;
+    }
+
+    table.cpd-table tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+
+    table.cpd-table tbody tr:nth-child(even) td {
+      background-color: var(--bg-table-stripe);
+    }
+
+    table.cpd-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Checklist & Form Controls */
+    .interactive-box {
+      margin: 14px 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-strong);
+    }
+
+    .interactive-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .interactive-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .inward-field,
+    .inward-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--input-text);
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--input-inner-shadow);
+      outline: none;
+    }
+
+    .inward-field:focus,
+    .inward-textarea:focus {
+      border-color: var(--input-focus-border);
+      box-shadow: var(--input-inner-shadow), 0 0 0 3px var(--brand-primary-soft);
+    }
+
+    .inward-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .check-row-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: start;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+    }
+
+    .check-row-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-row-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+    }
+
+    .status-pill-group {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .choice-btn {
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .choice-btn.selected {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    html[data-theme="dark"] .choice-btn.selected {
+      color: #0b1120;
+    }
+
+    /* Highlight Marks */
+    mark.cpd-mark {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 1px 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    mark.cpd-mark.current-match {
+      background-color: var(--highlight-active-bg);
+      color: var(--highlight-active-text);
+      outline: 2px solid var(--highlight-active-bg);
+    }
+
+    /* ==========================================================================
+       4. BOOKMARKS MODAL & FOOTER ATTRIBUTION
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 82vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bookmark-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt);
+    }
+
+    .bookmark-jump {
+      border: none;
+      background: none;
+      color: var(--brand-primary);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 18px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .attribution-note {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .workspace,
+      .workspace.toc-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .toc-list {
+        max-height: 360px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .doc-switcher {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-card,
+      .doc-hero {
+        padding: 15px 14px;
+      }
+
+      .check-row-item {
+        grid-template-columns: 28px minmax(0, 1fr);
+      }
+
+      .status-pill-group {
+        grid-column: 2 / -1;
+      }
+    }
+
+    @media print {
+      .top-header,
+      .toc-panel,
+      .bookmark-btn,
+      .interactive-toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block;
+        padding: 0;
+      }
+
+      .section-card,
+      .doc-hero {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       HEADER, GUIDELINE SWITCHER & SEARCH BAR (NORMAL DOCUMENT FLOW)
+       ======================================================================== -->
+  <header class="top-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <svg class="emblem-svg" viewBox="0 0 64 64" role="img" aria-label="Ethiopian CPD Regulatory Emblem">
+            <circle cx="32" cy="32" r="30" fill="#0f4c81" />
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="4 3" />
+            <polygon points="32,12 37.5,25.5 52,26.5 40.8,35.8 44.3,50 32,42.2 19.7,50 23.2,35.8 12,26.5 26.5,25.5" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linejoin="round" />
+            <circle cx="32" cy="32" r="5" fill="#14b8a6" />
+          </svg>
+          <div class="brand-titles">
+            <h1>Ethiopia MoH CPD Regulatory &amp; Implementation Portal</h1>
+            <p>Federal Ministry of Health — CPD Directive (Nov 2018), Category II CPD Guide (Mar/Jun 2025) &amp; Digital Learning Guide (Mar/Jun 2025)</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="toggleTocBtn" class="action-btn" aria-expanded="true" aria-controls="tocPanel">
+            <span id="tocToggleIcon">▾</span>
+            <span>Table of Contents</span>
+          </button>
+          <button type="button" id="openBookmarksBtn" class="action-btn">
+            <span>★ Bookmarks (<span id="bookmarkCount">0</span>)</span>
+          </button>
+          <button type="button" id="themeToggleBtn" class="action-btn" aria-label="Toggle Light or Dark Theme">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Three Guideline Switcher Buttons -->
+      <nav class="doc-switcher" role="tablist" aria-label="CPD Guidelines Switcher">
+        <button type="button" id="tab-directive" class="doc-tab" role="tab" aria-selected="true" aria-controls="docStage" data-doc="directive">
+          <div class="doc-tab-top">
+            <span class="doc-badge">Guideline 1 • Nov 2018</span>
+            <span class="doc-kbd">Alt+1</span>
+          </div>
+          <div class="doc-tab-title">Directive on CPD for Health Professionals</div>
+          <div class="doc-tab-sub">Preamble • Parts I–IV (Articles 1–21) • Dr. Amir Aman</div>
+          <span class="doc-active-bar"></span>
+        </button>
+
+        <button type="button" id="tab-cat2" class="doc-tab" role="tab" aria-selected="false" aria-controls="docStage" data-doc="cat2">
+          <div class="doc-tab-top">
+            <span class="doc-badge">Guideline 2 • Mar/Jun 2025</span>
+            <span class="doc-kbd">Alt+2</span>
+          </div>
+          <div class="doc-tab-title">Category II CPD Implementation Guide</div>
+          <div class="doc-tab-sub">Sections 1–5 • Activities 2.1–2.10 • Annexes A–L &amp; Definitions</div>
+          <span class="doc-active-bar"></span>
+        </button>
+
+        <button type="button" id="tab-digital" class="doc-tab" role="tab" aria-selected="false" aria-controls="docStage" data-doc="digital">
+          <div class="doc-tab-top">
+            <span class="doc-badge">Guideline 3 • Mar/Jun 2025</span>
+            <span class="doc-kbd">Alt+3</span>
+          </div>
+          <div class="doc-tab-title">Digital Learning Guide for CPD Program</div>
+          <div class="doc-tab-sub">Sections 1–8 • LMS, iHRIS &amp; AI • Appendices A–H (55-Item Checklist)</div>
+          <span class="doc-active-bar"></span>
+        </button>
+      </nav>
+
+      <!-- Live Search Control Bar -->
+      <div class="search-bar-row">
+        <div class="inward-search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="globalSearchInput"
+            class="inward-input"
+            placeholder="Search articles, CEU rules, workshops, grand rounds, LMS, iHRIS, annexes, or keywords..."
+            aria-label="Search across CPD guidelines"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">Clear</button>
+        </div>
+
+        <div class="search-meta" aria-live="polite">
+          <span id="searchMatchCount">0 matches</span>
+          <button type="button" id="prevMatchBtn" class="search-nav-btn" title="Previous match" aria-label="Previous search match" disabled>↑</button>
+          <button type="button" id="nextMatchBtn" class="search-nav-btn" title="Next match" aria-label="Next search match" disabled>↓</button>
+          <label style="display:inline-flex;align-items:center;gap:5px;margin-left:4px;cursor:pointer;font-size:0.78rem;font-weight:600;">
+            <input type="checkbox" id="searchAllDocsToggle" checked />
+            <span>Search all 3 guidelines</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN WORKSPACE: TABLE OF CONTENTS DROPDOWN PANEL + FULL CONTENT STAGE
+       ======================================================================== -->
+  <main class="workspace" id="workspace" role="main">
+    <aside id="tocPanel" class="toc-panel" aria-label="Table of Contents">
+      <div class="toc-header">
+        <div class="toc-title-row">
+          <h2>Table of Contents</h2>
+        </div>
+        <div class="toc-progress-box">
+          <div class="toc-progress-label">
+            <span id="tocDocLabel">Guideline 1 • Nov 2018</span>
+            <span id="tocProgressText">0% (0/0)</span>
+          </div>
+          <div class="progress-track">
+            <div id="tocProgressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <input
+          type="search"
+          id="tocFilterInput"
+          class="toc-filter-input"
+          placeholder="Filter sections across guidelines..."
+          aria-label="Filter Table of Contents"
+          autocomplete="off"
+        />
+      </div>
+      <div id="tocList" class="toc-list"></div>
+    </aside>
+
+    <section id="docStage" class="doc-stage" aria-live="polite"></section>
+  </main>
+
+  <!-- ========================================================================
+       BOOKMARKS MODAL
+       ======================================================================== -->
+  <div id="bookmarksModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookmarksModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="bookmarksModalTitle">Saved CPD Bookmarks</h3>
+        <button type="button" id="closeBookmarksBtn" class="action-btn">✕ Close</button>
+      </div>
+      <div id="bookmarksBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER ATTRIBUTION
+       ======================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div>Federal Ministry of Health (Ethiopia) Continuing Professional Development Portal • Complete Regulatory &amp; Implementation Reference</div>
+      <div class="attribution-note">Solomon Abebe (MD, MPH/RH) • Eka Kotebe Hospital</div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       STRUCTURED DATA & APPLICATION LOGIC (IMMEDIATE RENDER ON LOAD)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* --------------------------------------------------------------------
+         1. STRUCTURED DATA FOR ALL THREE ETHIOPIAN MoH CPD DOCUMENTS
+         -------------------------------------------------------------------- */
+      const CPD_DOCUMENTS = {
+        directive: {
+          id: "directive",
+          badge: "Guideline 1 • Nov 2018",
+          title: "Directive on Continuing Professional Development for Health Professionals",
+          subtitle: "Federal Democratic Republic of Ethiopia Ministry of Health • November 2018 • Signed by Dr. Amir Aman",
+          chips: [
+            "Preamble & Delegation (Art. 55(3) Proc. 661/2009 & Art. 66(1) Reg.)",
+            "Parts One–Four (Articles 1–21)",
+            "30 CEUs/Year • 90 CEUs/3 Years • Max 15 CEUs/Course"
+          ],
+          summary: "Establishes the legal and regulatory framework for Continuing Professional Development (CPD) in Ethiopia, linking CEU requirements to health professional re-licensure, accreditor and provider obligations, stakeholder duties, credit rules, conflict of interest, complaints, and effective date.",
+          sections: [
+            {
+              id: "dir-preamble",
+              title: "Preamble",
+              html: `
+                <p><strong>Whereas</strong> changing medical knowledge, evolving technology, rapid organizational changes, increasing public expectations and greater accountability necessitate the need for updating professional competence;</p>
+                <p><strong>Whereas</strong> continuing professional development will contribute to the competency of health professionals and eventual improvement of quality health services;</p>
+                <p><strong>Whereas</strong> it is found necessary to systematically organize the fragmented continuing professional development activities in Ethiopia;</p>
+                <p><strong>Whereas</strong>, to link with re-licensing, continuing professional development is one of the main regulatory requirement provided under the Food, Medicine and Healthcare Administration and Control Regulation for re-licensure;</p>
+                <div class="callout">
+                  <strong>Statutory Authority:</strong> Now, therefore, the Ministry has adopted this directive as per the delegation given by Ethiopian Food, Medicine and Health Care Administration and Control Authority to perform all the CPD activities given to the authority in accordance with <strong>Article 55 (3)</strong> of the Food, Medicine, Health Care Administration and Control Proclamation and <strong>Article 66 (1)</strong> of the Food, Medicine and Healthcare Administration and Control Regulation.
+                </div>
+              `
+            },
+            {
+              id: "dir-part-1",
+              title: "Part One: General (Articles 1–4)",
+              html: `
+                <div class="sub-block" id="dir-art-1">
+                  <h4>Article 1: Title</h4>
+                  <p>This directive is cited as “Directive on Continuing Professional Development for Health Professionals No. /2018.”</p>
+                </div>
+
+                <div class="sub-block" id="dir-art-2">
+                  <h4>Article 2: Definition</h4>
+                  <p>Notwithstanding to the definition provided under Proclamation No. 661/2009 and unless the context requires otherwise in this directive:</p>
+                  <ol>
+                    <li><strong>"Continuing Professional Development"</strong> shall mean a range of learning activities through which health professionals maintain and develop throughout their career to ensure that they retain their capacity to practice safely, effectively and legally within their scope of practice;</li>
+                    <li><strong>"Proclamation"</strong> shall mean the Food, Medicine and Healthcare Administration and Control Proclamation No. 661/2009;</li>
+                    <li><strong>"Ministry"</strong> shall mean the Federal Democratic Republic of Ethiopian Ministry of Health;</li>
+                    <li><strong>"Health professional"</strong> shall mean a health worker involved in the promotive, preventive, curative, palliative or rehabilitative health services licensed by the Ministry or regional health regulatory bodies;</li>
+                    <li><strong>"Accreditation"</strong> shall mean a type of quality assurance process under which potential continuing professional development providers and CPD courses are evaluated by an Accreditor;</li>
+                    <li><strong>"Continuing Education unit"</strong> shall mean the value attached to a learning activity for continuing professional development;</li>
+                    <li><strong>"Accreditor"</strong> shall refer to government universities or health professionals association that shall be accredited by the Ministry to Accredit CPD service providers and CPD courses;</li>
+                    <li><strong>"CPD Service Provider"</strong> shall refer to public or private institutions including universities, health science colleges, professional associations, hospitals and other consultancy firms with the experience of providing training and meet the specified criteria and have been accredited by accreditor to present learning activities for Continuing Professional Development;</li>
+                    <li><strong>"Employer"</strong> shall mean any organization hiring a health professional to practice in his/her profession;</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-3">
+                  <h4>Article 3: Scope of Applications</h4>
+                  <p>This directive governs all health professionals practicing in Ethiopia, accreditors and CPD providers.</p>
+                </div>
+
+                <div class="sub-block" id="dir-art-4">
+                  <h4>Article 4: Principles</h4>
+                  <ol>
+                    <li>No health professional shall be re-licensed without fulfilling the required CEU by this directive.</li>
+                    <li>No continuing professional development course or activity shall be counted unless accredited by Accreditors and endorsed by Ministry.</li>
+                    <li>Standardization of continuing professional development shall be made following applicable guidelines adopted by the Ministry.</li>
+                    <li>Health practitioners will commit themselves to meeting the requirements for continuing education in the belief that the practitioner and patient/client will reap the benefits of lifelong learning.</li>
+                    <li>Accreditors and CPD providers should encourage professional Associations for the implementations of professional ethics.</li>
+                  </ol>
+                </div>
+              `
+            },
+            {
+              id: "dir-part-2",
+              title: "Part Two: Roles and Responsibilities (Articles 5–12)",
+              html: `
+                <div class="sub-block" id="dir-art-5">
+                  <h4>Article 5: Ministry</h4>
+                  <ol>
+                    <li>The Ministry shall establish a Continuing Professional Development committee (herein after referred to as the "Committee") <strong>16 representative members</strong> consisting of the Ministry, Regional Health Bureau, RRB, accredited professional associations as a provider or accreditor, training institution and development partners.</li>
+                    <li>The Committee established by sub-article 1 of this article shall be chaired by the chairperson elected from the committee members, and the secretary shall be from the Ministry.</li>
+                    <li>The Committee shall adopt its own rules or procedures.</li>
+                    <li>The Committee shall have the following power and responsibilities:
+                      <ul>
+                        <li><strong>a.</strong> Develop implementation guidelines and manuals;</li>
+                        <li><strong>b.</strong> Accredit accreditors by standard criteria provided under the relevant guideline;</li>
+                        <li><strong>c.</strong> Investigate complaints and recommend appropriate administrative measures against accreditors' and service providers;</li>
+                        <li><strong>d.</strong> Review the continuing professional development guideline when necessary;</li>
+                        <li><strong>e.</strong> Shall conduct quality assurance checks of Accreditors. Accreditor status may be suspended/or revoked after such quality check(s) should any critical incident be brought to the ministry's attention;</li>
+                      </ul>
+                    </li>
+                    <li>Creates institutional recognition mechanism to enroll health professional in CPD activity.</li>
+                    <li>Guide the overall continuing professional development activities and identify means to fund and sustain the program.</li>
+                    <li>The CPD case team in the Ministry shall be responsible to:
+                      <ul>
+                        <li><strong>a.</strong> Develop and made available forms necessary for continuing professional development implementation;</li>
+                        <li><strong>b.</strong> Maintain an up-to-date website with electronic copies of downloadable guides, forms, related documents and list of accredited providers and courses;</li>
+                        <li><strong>c.</strong> Develop and maintain continuing professional development data base;</li>
+                        <li><strong>d.</strong> Shall notify timely the list of available accreditors and accredited CPD providers;</li>
+                        <li><strong>e.</strong> Monitor and evaluate the overall CPD implementation in the country;</li>
+                        <li><strong>f.</strong> Ensure the CPD courses are provided as per the CPD implementation guideline;</li>
+                        <li><strong>g.</strong> Review the appropriateness of continuing education units allocated for courses by accreditors;</li>
+                        <li><strong>h.</strong> Regulate the overall continuing professional development implementation in the country;</li>
+                        <li><strong>i.</strong> shall support regional CPD regulatory bodies and health bureau to build their capacity;</li>
+                      </ul>
+                    </li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-6">
+                  <h4>Article 6: Regional Health Bureau / Regional Regulatory Body (RHB/RRB)</h4>
+                  <ol>
+                    <li>May establish regional CPD case team and committee.</li>
+                    <li>Shall coordinate the undertaking of CPD course need assessment in the respective region.</li>
+                    <li>Shall advocate and facilitate continuing development of all health professionals in the respective region.</li>
+                    <li>Shall mobilize resources for in-service training and CPD activities for health professionals working in the region.</li>
+                    <li>Report the complaints raised against CPD accreditors and service providers in their respective region to the Ministry.</li>
+                    <li>Shall develop and maintain continuing professional development database.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-7">
+                  <h4>Article 7: Accreditors</h4>
+                  <ol>
+                    <li>Potential Accreditors shall apply to the Ministry for registration as an Accreditor. The CPD Committee shall review the existing accreditors and shall issue a license to accreditors for a further period of <strong>three years</strong> and may relicense after three years if they comply with the requirement.</li>
+                    <li>The role of Accreditor is to:
+                      <ul>
+                        <li><strong>a.</strong> Review applications for accreditation of CPD service providers and CPD courses;</li>
+                        <li><strong>b.</strong> Monitor compliance with the guidelines;</li>
+                        <li><strong>c.</strong> Revise continuing education units (CEUs) allocated where the provider failed to comply with the rules and regulations of the Ministry CPD System;</li>
+                        <li><strong>d.</strong> Review Accredited Service Providers and submit an annual report to the Ministry for noting whether the following was adhered to: list of all activities during the year; record of all applications received and their outcomes kept for at least <strong>five years</strong>; ethical activities; relevance of activities to the field of practice; whether an activity was presented more than once to the same audience; and any problem experienced;</li>
+                        <li><strong>e.</strong> Investigate complaints against CPD Service Providers and take necessary administrative measures;</li>
+                        <li><strong>f.</strong> Submit accredited CPD activities to the Ministry for coding and uploading on the website.</li>
+                      </ul>
+                    </li>
+                    <li>Government Universities involved in health science education and health professional associations who fulfill the required criteria are the potential/qualified accreditors.</li>
+                    <li>Infrastructure required: an office with access to the internet, computer with database, e-mail and fax facilities and dedicated administrative support.</li>
+                    <li>Staffing required: accreditation director, administration assistant/secretary and designated members of the panel of experts (at least <strong>5</strong> either part-time or full time).</li>
+                    <li>Conflict of interest rules and policy on undesirable business practice apply to accreditation committee members.</li>
+                    <li>Proposed activity must be free of undesirable commercial influence, ethically acceptable, of educational value, balanced, and not unduly promotional.</li>
+                    <li>Straightforward applications allocated by designated person are formally noted by the Committee at its next regular meeting.</li>
+                    <li>Contentious applications or provider appeals are referred with supporting documentation to the Ministry.</li>
+                    <li>Levies/fees must follow guidelines prescribed by the CPD Committee and may be audited annually.</li>
+                    <li>Ministry CPD Committee conducts quality assurance checks of Accreditors and may review/revoke status.</li>
+                    <li>When an accreditor applies as a CPD course provider, accreditation must be done by another accreditor.</li>
+                    <li>Confidentiality of submitted course materials must be maintained.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-8">
+                  <h4>Article 8: CPD Providers</h4>
+                  <ol>
+                    <li>Have program mission statement specifying major changes in competence, performance or patient outcome.</li>
+                    <li>Complete application form, submit required documentation and fees to the accreditor.</li>
+                    <li>Submit each CPD course to an accreditor for review and accreditation <strong>three months</strong> before presenting the CPD activity.</li>
+                    <li>Assign qualified panel of experts composed of content expertise, program experts, and instructional design experts.</li>
+                    <li>Fulfill requirements:
+                      <ul>
+                        <li><strong>a.</strong> CPD director/coordinator (minimum first degree in health science), training officer, IT officer and administration assistant/secretary;</li>
+                        <li><strong>b.</strong> Office with Internet connection, national software database for training information and telephone service;</li>
+                        <li><strong>c.</strong> Standardized training hall and syndicate room for face-to-face training modality;</li>
+                        <li><strong>d.</strong> Computer (Desktop/laptop), printer, LCD, and photocopy machine.</li>
+                      </ul>
+                    </li>
+                    <li>Develop and provide accredited CPD courses.</li>
+                    <li>Check before course development whether an approved relevant CPD document already exists.</li>
+                    <li>Only one course provider shall be accredited for one CPD course material with the same course code unless nationally approved as national CPD courses.</li>
+                    <li>Meet agreed training quality requirements in course design and delivery.</li>
+                    <li>Document and avail internal monitoring and evaluation results and participant evaluation report of every CPD activity.</li>
+                    <li>Publicize annual proposed activity together with accreditation number and CEUs.</li>
+                    <li>Keep attendance and completion records for at least <strong>five years</strong> after the activity for compliance audit.</li>
+                    <li>Report CPD activities annually to the Ministry and the accreditor.</li>
+                    <li>Amend and apply for approval in accordance with changing circumstances if necessary.</li>
+                    <li>Apply for license renewal annually.</li>
+                    <li>Avail certificate of competence in visible place.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-9">
+                  <h4>Article 9: Professional Associations</h4>
+                  <ul>
+                    <li><strong>a.</strong> May serve as CPD accreditor and/or provider if meeting required criteria.</li>
+                    <li><strong>b.</strong> May suggest annual credit point requirements for the respective profession.</li>
+                    <li><strong>c.</strong> Shall conduct and participate in need assessment and propose CPD activities in their profession.</li>
+                    <li><strong>d.</strong> Shall encourage professionals in the association to participate in CPD activities in collaboration with stakeholders.</li>
+                  </ul>
+                </div>
+
+                <div class="sub-block" id="dir-art-10">
+                  <h4>Article 10: Health Professionals</h4>
+                  <ol>
+                    <li>Every health professional shall:
+                      <ul>
+                        <li><strong>a.</strong> Evaluate the training value of the activity or course and its appropriateness for learning needs;</li>
+                        <li><strong>b.</strong> Ascertain the legality of CPD providers before taking courses;</li>
+                        <li><strong>c.</strong> Comply with specified CEUs in each year;</li>
+                        <li><strong>d.</strong> Ensure possession of a certificate for every activity attended and keep these for at least <strong>three years</strong>.</li>
+                      </ul>
+                    </li>
+                    <li>Health professional registered in more than one profession shall obtain CEUs for each profession.</li>
+                    <li>For cross-cutting subjects relevant to both professions, CEUs may be considered for both professions.</li>
+                    <li>Identify means to participate in CPD activities in collaboration with stakeholders.</li>
+                    <li>May identify learning needs and submit to the relevant body.</li>
+                    <li>May appeal CPD course delivery process and quality of training to the Ministry and respective RRB/RHB.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-11">
+                  <h4>Article 11: Employer</h4>
+                  <ol>
+                    <li>Integrate CPD program in annual performance appraisal of health professionals.</li>
+                    <li>Include CPD offering schedule for staff and report number of staff who took CPD courses annually to respective body.</li>
+                    <li>Notify staff on time of CPD issues from Ministry/RHB and providers.</li>
+                    <li>Undertake CPD need assessment for health workers and support professionals accordingly.</li>
+                    <li>Avail adequate time for employees to participate in CPD activities.</li>
+                    <li>Assist employees' CPD activities.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-12">
+                  <h4>Article 12: Development Partners</h4>
+                  <ul>
+                    <li>Provide technical and financial support to FMOH/RHB/Regional regulatory bodies/government universities to help CPD system function.</li>
+                    <li>Provide technical and financial support to Professional Associations or societies to actively participate in CPD.</li>
+                  </ul>
+                </div>
+              `
+            },
+            {
+              id: "dir-part-3",
+              title: "Part Three: Accreditation and Credit Allocation and Requirements (Articles 13–16)",
+              html: `
+                <div class="sub-block" id="dir-art-13">
+                  <h4>Article 13: Accreditation of Accreditor</h4>
+                  <ol>
+                    <li>Potential accreditors fulfilling criteria set by this directive and applicable guidelines may apply to the Ministry to function as an accreditor.</li>
+                    <li>Must fulfill human resource and infrastructure requirements per CPD implementation guideline.</li>
+                    <li>Ministry reviews application against criteria and may approve, recommend correction, or deny.</li>
+                    <li>Accreditor license is valid for <strong>three years</strong>.</li>
+                    <li>Records of all applications received, outcomes, and minutes of Panel meetings must be kept for at least <strong>five years</strong>.</li>
+                    <li>Certificate of accreditation is issued by the Ministry; accreditor must apply for renewal <strong>two months</strong> before license expiry date.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-14">
+                  <h4>Article 14: Accreditation of CPD Provider</h4>
+                  <ol>
+                    <li>Potential provider fulfilling criteria may apply to the accreditor to function as a CPD provider.</li>
+                    <li>Must fulfill human resource and infrastructure requirements per CPD guideline.</li>
+                    <li>Accreditor reviews application against criteria and may approve, recommend correction, or deny.</li>
+                    <li>Approval of an application is valid for <strong>one year</strong>.</li>
+                    <li>Records of all applications received, outcomes, and minutes of Panel meetings must be kept for at least <strong>five years</strong>.</li>
+                    <li>Certificate of competence for CPD provider status is issued by the accreditor; provider must apply for renewal <strong>two months</strong> before license expiry date.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-15">
+                  <h4>Article 15: Course Approval</h4>
+                  <ol>
+                    <li>Accredited CPD provider requiring course approval shall apply to the accreditor at least <strong>three months</strong> before the anticipated date of course provision.</li>
+                    <li>Accreditor checks completeness, assigns application number and professional category after reviewing criteria.</li>
+                    <li>Accreditor may approve course and credit value, recommend correction, or deny approval, notifying decision within <strong>two months</strong> of application.</li>
+                  </ol>
+                </div>
+
+                <div class="sub-block" id="dir-art-16">
+                  <h4>Article 16: Credit Allocation and Requirement</h4>
+                  <ol>
+                    <li>Credit points are counted only if the course received is approved by the accreditor and relevant to the applicant's current practice.</li>
+                    <li>All health professionals are required to earn at least <strong>30 credit units per year</strong> and <strong>90 credit units per three years</strong> to get re-licensure.</li>
+                    <li>Professional associations may recommend a higher credit point requirement for their specific professional category.</li>
+                    <li>For CPD courses or activities received from abroad, credit allocation follows the applicable guideline.</li>
+                    <li>Maximum credit point earned from a single CPD course shall not exceed <strong>15 CEUs</strong>.</li>
+                    <li>Credit points earned from a particular course are considered only once within a licensure period.</li>
+                    <li>CPD CEUs collected during one budget year <strong>cannot be transferred</strong> to another year.</li>
+                    <li>A trainer shall <strong>not be awarded credits</strong> for delivering the same course more than once within a licensure period.</li>
+                  </ol>
+                </div>
+              `
+            },
+            {
+              id: "dir-part-4",
+              title: "Part Four: Miscellaneous & Signatory (Articles 17–21)",
+              html: `
+                <div class="sub-block" id="dir-art-17">
+                  <h4>Article 17: Conflict of Interest</h4>
+                  <p>Any conflict of interest shall be entertained by the Ministry/RHB.</p>
+                </div>
+
+                <div class="sub-block" id="dir-art-18">
+                  <h4>Article 18: Complaint Handling</h4>
+                  <ul>
+                    <li><strong>a.</strong> Any complaint will be submitted to the Ministry/RHB and the Ministry/RHB can bring it to CPD committee.</li>
+                    <li><strong>b.</strong> CPD committee will propose possible decisions to the human resource development directorate for final decision.</li>
+                  </ul>
+                </div>
+
+                <div class="sub-block" id="dir-art-19">
+                  <h4>Article 19: Uncovered Matters</h4>
+                  <p>Any issue related to continuing professional development and which is not addressed by this directive shall be done by CPD guidelines adopted by the Ministry.</p>
+                </div>
+
+                <div class="sub-block" id="dir-art-20">
+                  <h4>Article 20: Inapplicable Laws</h4>
+                  <p>No directive or practice shall be applicable in so far as it is contradictory with provisions provided under this directive.</p>
+                </div>
+
+                <div class="sub-block" id="dir-art-21">
+                  <h4>Article 21: Effective Date</h4>
+                  <p>This directive shall enter into force from the date of signature by the minister of the federal democratic republic of Ethiopia Ministry of health.</p>
+                  <div class="callout">
+                    <strong>Amir Aman (Dr.)</strong><br />
+                    Minister, Federal Democratic Republic of Ethiopia Ministry of Health<br />
+                    November, 2018
+                  </div>
+                </div>
+              `
+            }
+          ]
+        },
+
+        cat2: {
+          id: "cat2",
+          badge: "Guideline 2 • Mar/Jun 2025",
+          title: "Category II Continuing Professional Development (CPD) Implementation Guide",
+          subtitle: "Ministry of Health – Ethiopia • Addis Ababa • March 2025 / Endorsed June 2025 • HRDI-LEO",
+          chips: [
+            "Sections 1–5 & 10 Activity Types (2.1–2.10)",
+            "CEU Rules, Caps & Verification",
+            "Section 6: Annexes A–L & Definitions Table"
+          ],
+          summary: "Standardizes implementation, CEU point allocation, verification, monitoring & evaluation, and reporting/attendance templates (Annexes A–L) for Category II CPD activities conducted in routine clinical practice and self-directed learning.",
+          sections: [
+            {
+              id: "cat2-contents-front",
+              title: "Contents, Acknowledgements & Foreword",
+              html: `
+                <h4>Contents</h4>
+                <p><strong>1. Introduction:</strong> 1.1 Background, 1.2 Rationale of the Guideline, 1.3 Scope of the Guide • <strong>2. Major Category II CPD Activities:</strong> 2.1 Research Publication, 2.2 Education Related CPD Activities, 2.3 Scientific Conference &amp; TWG Training Modules, 2.4 Workshops, 2.5 Brief Communication (2.5.1 Morning Session, 2.5.2 Journal Club), 2.6 Grand Round Session, 2.7 Seminars &amp; Webinars, 2.8 Structured Health Education, 2.9 Panel Discussion, 2.10 Educational Visit • <strong>3. CPD Activity from Abroad</strong> • <strong>4. Monitoring, Evaluation and Learning:</strong> 4.1 Documentation, 4.2 CPD Cat II Monitoring and Evaluation • <strong>5. Reference</strong> • <strong>6. Annexes A–L &amp; Category II CPD Activities Definitions</strong>.</p>
+
+                <div class="sub-block">
+                  <h4>Acknowledgement</h4>
+                  <p>Developed with National CPD Committee members and experts including Assegid Samuel Cheru (MOH, HRDI-Lead Executive Officer), Tolera Garamu Huluka, Tegene Arega, Haregewein Zelalem, Leta Tagesu, Ewnetu Genet, Miskir Alemayehu, Elsa H/mariyam (MOH, HRDI-LEO), Dr Abdurahaman Tune &amp; Hanan Ali (Ethiopian Association of Anesthetists), Dr Gadessa Bedada &amp; Dr Mitiku Getu (SPHMMC), Diriba Wogayehu &amp; Abdeta Kekeba (Oromia Health Bureau), Ibrahim Yimer (Ethiopian Midwives Association), Dr Binyam Alemu (Blue Health Ethiopia), Dr Merahi Kefyalew (AAU), Getenet Kaba (Ethiopian Medical Association), and Salahadin Seid (JSI).</p>
+                </div>
+
+                <div class="sub-block">
+                  <h4>Foreword</h4>
+                  <p>The Ethiopian Ministry of Health is dedicated to upholding the quality and standards of healthcare services across the nation. Under HSDIP (2006) and HRHSIP, strengthening the CPD framework and expanding accessibility through diverse training approaches are core priorities to promote lifelong learning and link CEUs with license renewal. <strong>Assegid Samuel Cheru</strong>, Human Resource Development and Improvement Lead Executive Officer, Federal Ministry of Health–Ethiopia.</p>
+                </div>
+              `
+            },
+            {
+              id: "cat2-sec-1",
+              title: "Section 1: Introduction (1.1 Background, 1.2 Rationale, 1.3 Scope)",
+              html: `
+                <div class="sub-block" id="cat2-1-1">
+                  <h4>1.1 Background</h4>
+                  <p>CPD encompasses learning activities through which health professionals maintain and develop competence to practice safely, effectively, and legally within their evolving scope of practice amid emerging/re-emerging diseases and rising non-communicable diseases. Key CPD features: demand documentation, self-directed learner ownership, learning from experience/reflective learning/review, goal setting, and formal learning. Key MoH HRDI LEO initiatives include iHRIS, capacity building, regional support, advocacy, and e-learning.</p>
+                  <ul>
+                    <li><strong>Category I CPD activity:</strong> Traditional face-to-face, online, and blended learning designed to actively engage learners and incorporate learning materials.</li>
+                    <li><strong>Category II CPD activities:</strong> Ongoing professional development activities often conducted as part of routine activity in health facilities and self-directed learning.</li>
+                  </ul>
+                </div>
+                <div class="sub-block" id="cat2-1-2">
+                  <h4>1.2 Rationale of the Guideline</h4>
+                  <ol>
+                    <li>Increase implementation of Category II CPD activities to expand access for health professionals.</li>
+                    <li>Reduce implementation inconsistency or fragmentation among CPD providers, RRBs, RHBs, accreditors, and implementers.</li>
+                    <li>Enhance clarity and documentation for acquiring CEUs.</li>
+                    <li>Assist RRBs in handling, accepting, or rejecting CEUs submitted for licensing.</li>
+                    <li>Ensure clarity of CEUs generated across all CPD implementers.</li>
+                  </ol>
+                </div>
+                <div class="sub-block" id="cat2-1-3">
+                  <h4>1.3 Scope of the Guide</h4>
+                  <p>Applies to all health professionals, CPD providers, RRBs, RHBs, CPD accreditors, and stakeholders involved in CPD implementation across the health workforce practicing in Ethiopia.</p>
+                </div>
+              `
+            },
+            {
+              id: "cat2-sec-2",
+              title: "Section 2: Major Category II CPD Activities (2.1–2.10)",
+              html: `
+                <div class="sub-block" id="cat2-2-1">
+                  <h4>2.1 Research Publication</h4>
+                  <p>Covers journal articles/original research, review/systematic reviews, case reports/studies, books and book chapters, and editorials/letters to the editor. Must be published by peer-reviewed publishers indexed by <strong>PubMed, MEDLINE, Scopus, and Web of Science</strong> with an <strong>ISBN</strong> for international journals, or national academic scientific publications on journals accredited/to be accredited by <strong>MoE</strong>.</p>
+                  <p><strong>Rules &amp; Caps:</strong> Single research is valid for <strong>one licensing period</strong> only; CEU applies only to published articles traced with journal volume/number/DOI or authenticated by CPD centers/RRB. If research is part of the author's routine job description, earns <strong>3 CEU points</strong> under verification conditions.</p>
+                  <div class="table-wrap">
+                    <table class="cpd-table">
+                      <thead><tr><th>Role / Activity</th><th>CEU</th><th>Means of Verification</th><th>Verifying Body</th><th>Evidence Required</th></tr></thead>
+                      <tbody>
+                        <tr><td>Principal author (peer-reviewed publication or book chapter)</td><td><strong>15 CEU</strong></td><td>Journal volume, number and DOI</td><td>RRB or CPD center</td><td>Certificate / Certificate with CEU (not required if authenticated by RRB)</td></tr>
+                        <tr><td>Co-author / editor (peer-reviewed publication or book chapter)</td><td><strong>5 CEU</strong></td><td>Journal volume, number and DOI</td><td>RRB or CPD center</td><td>Certificate / Certificate with CEU</td></tr>
+                        <tr><td>Review of an article/chapter in a book/journal</td><td><strong>3 CEU</strong></td><td>Certificate from the publisher</td><td>RRB or CPD center</td><td>Certificate / Certificate with CEU</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="sub-block" id="cat2-2-2">
+                  <h4>2.2 Education Related CPD Activities</h4>
+                  <p>Includes advising on Masters or Doctoral thesis, serving as external examiner of a Masters/Doctoral thesis, and acting as guest/occasional lecturer at an accredited institution (with course outline). Excluded if the professional's routine job is academia. Maximum considered for license renewal: <strong>not more than 2 (two)</strong> within the license period.</p>
+                  <div class="table-wrap">
+                    <table class="cpd-table">
+                      <thead><tr><th>Activity</th><th>CEU</th><th>Means of Verification</th><th>Verifying Body</th><th>Evidence Required</th></tr></thead>
+                      <tbody>
+                        <tr><td>Advice on Masters or Doctoral thesis</td><td><strong>3 CEU</strong> per thesis</td><td>Letter of assignment from institution</td><td>Assigning institution (or CPD center / facility)</td><td>Certificate with CEU</td></tr>
+                        <tr><td>External examiner of Masters and/or Doctoral thesis</td><td><strong>3 CEU</strong> per thesis</td><td>Invitation and/or recognition letter</td><td>Inviting institution</td><td>Certificate with CEU</td></tr>
+                        <tr><td>Guest/occasional lecturer at accredited institution</td><td><strong>3 CEU</strong> per lecture</td><td>Invitation &amp; agreement letter + course outline</td><td>Inviting institution</td><td>Certificate with CEU</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="sub-block" id="cat2-2-3">
+                  <h4>2.3 Scientific Conference &amp; TWG Training Modules / eLearning Courses</h4>
+                  <p><strong>Scientific Conferences:</strong> Oral presentation = <strong>10 CEU</strong> per presentation; Poster presentation = <strong>5 CEU</strong> per presentation; Attendant = <strong>0.25 CEU per 1 hour</strong> of attendance. Cap per license period: <strong>max 2 for presenters</strong> and <strong>max 4 for attendants</strong>.</p>
+                  <p><strong>TWG Training Modules / eLearning Courses:</strong> Each TWG member = <strong>5 CEU</strong> per module; CPD course reviewer = <strong>3 CEU</strong> per 1 CPD course. Cap per license period: <strong>not more than 3</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="cat2-2-4">
+                  <h4>2.4 Workshops</h4>
+                  <p>Title/objective defined, time-bounded, and attendance documented. Delivering workshop = <strong>2 CEU per hour session</strong>; Attending workshop = <strong>0.5 CEU per 1 hour</strong> of attendance. Cap per license period: <strong>not more than 4</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="cat2-2-5">
+                  <h4>2.5 Brief Communication (2.5.1 Morning Session &amp; 2.5.2 Journal Club)</h4>
+                  <p><strong>2.5.1 Morning Session:</strong> Patient-based education, clinical reasoning, and evaluation (night patient status update), moderated and summarized by consultant. <strong>2.5.2 Journal Club:</strong> Scheduled critical appraisal of scientific literature. Both earn <strong>1 CEU per session</strong>; cap per license period: <strong>not more than 4</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="cat2-2-6">
+                  <h4>2.6 Grand Round Session</h4>
+                  <p>Multidisciplinary discussion of specific/unique/difficult cases for <strong>more than 30 minutes</strong> with moderator and attendance sheet. Leading/delivering = <strong>2 CEU per session</strong>; Attendance = <strong>0.5 CEU</strong>. Cap: <strong>not more than 6</strong> within the license period (max 6 meetings per year).</p>
+                </div>
+
+                <div class="sub-block" id="cat2-2-7">
+                  <h4>2.7 Seminars &amp; Webinars</h4>
+                  <p>Small-group interactive learning announced at least <strong>1 week before</strong> with <strong>not more than 25 participants</strong> and attendance sheet (or online webinar). Presenter/webinar = <strong>2 CEU / session</strong>; Participant/webinar = <strong>0.5 CEU / session</strong>. Cap per license period: <strong>not more than 2</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="cat2-2-8">
+                  <h4>2.8 Structured Health Education</h4>
+                  <p>Facility or community health education sessions (minimum <strong>15 minutes</strong> for brief sessions) with schedule/attendance. Presenter = <strong>1 CEU / session</strong>. Cap per license period: <strong>not more than 6</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="cat2-2-9">
+                  <h4>2.9 Panel Discussion</h4>
+                  <p>Duration <strong>more than 30 minutes and not more than 2 hours</strong> per session. Panel discussion moderator = <strong>1 CEU per 1 hr</strong> of engagement; Panelist = <strong>0.5 CEU per 1 hr</strong> of engagement. Cap per license period: <strong>not more than 4</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="cat2-2-10">
+                  <h4>2.10 Educational Visit</h4>
+                  <p>National or international off-site observation learning requiring a detailed post-visit report and customization of experience to organizational context. Credit = <strong>2 CEU per visit</strong> (when evidence generated). Cap per license period: <strong>not more than 2</strong>.</p>
+                </div>
+              `
+            },
+            {
+              id: "cat2-sec-3",
+              title: "Section 3: CPD Activity from Abroad",
+              html: `
+                <p>CPD activities completed abroad (in-person or online) must be accredited/recognized in Ethiopia through a trusted source recognized by relevant Ethiopian professional associations or government/MoH authorization. Among Category II activities, <strong>only Research publication</strong> requires CEU equivalence from a nearby CPD provider; other eligible Category II activities may be submitted with organizational letters/certificates meeting guideline standards.</p>
+              `
+            },
+            {
+              id: "cat2-sec-4",
+              title: "Section 4: Monitoring, Evaluation and Learning (4.1 & 4.2)",
+              html: `
+                <div class="sub-block" id="cat2-4-1">
+                  <h4>4.1 Documentation &amp; Annex Mapping</h4>
+                  <p>Research publications use journal front page/abstract/DOI/URL (<strong>Annex J</strong>); Scientific conferences, Morning sessions, Journal clubs &amp; Grand rounds use <strong>Annex B &amp; C</strong>; Workshops use <strong>Annex H &amp; I</strong>; Structured health education, Seminars &amp; Panel discussions use <strong>Annex F &amp; G</strong>; Educational visits use <strong>Annex K &amp; L</strong>; TWG uses assignment letter and attendance.</p>
+                </div>
+                <div class="sub-block" id="cat2-4-2">
+                  <h4>4.2 CPD Category II Monitoring and Evaluation Table</h4>
+                  <div class="table-wrap">
+                    <table class="cpd-table">
+                      <thead><tr><th>M&amp;E Level</th><th>Indicator / Focus</th><th>Frequency</th><th>Responsible Body</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>Input</strong></td><td>Availability of CPD-related HR or Focal Person</td><td>Bi-annually</td><td>Ministry of Health, Regional Health Bureau</td></tr>
+                        <tr><td><strong>Process</strong></td><td>Ongoing Advocacy (awareness campaigns, stakeholder engagement)</td><td>Bi-annually</td><td>Ministry of Health, Professional Association</td></tr>
+                        <tr><td><strong>Output</strong></td><td>Health Professionals Participated in CPD Category II</td><td>Bi-annually</td><td>CPD Accreditors, Professional Association</td></tr>
+                        <tr><td><strong>Outcome</strong></td><td>Improved Competency of Health Professionals, License Renewal</td><td>Yearly</td><td>Ministry of Health, CPD Accreditors</td></tr>
+                        <tr><td><strong>Impact</strong></td><td>Improved Quality of Health Service</td><td>After 3 years</td><td>Ministry of Health, Regional Health Bureau</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              `
+            },
+            {
+              id: "cat2-sec-5",
+              title: "Section 5: References",
+              html: `
+                <ul>
+                  <li>Continuing Professional Development (CPD) Guidelines (2018)</li>
+                  <li>Continuing Professional Development (CPD) Directive (2018)</li>
+                  <li>Human Resources for Health Investment and Development Plan (HRHSIP), 2023.</li>
+                </ul>
+              `
+            },
+            {
+              id: "cat2-sec-6",
+              title: "Section 6: Annexes A–L & Category II CPD Definitions",
+              html: `
+                <div class="sub-block" id="cat2-annex-a">
+                  <h4>Annex-A: NCPDC Category II CPD Activities CEU Allocation Checklist (Interactive)</h4>
+                  <div class="interactive-box">
+                    <div class="interactive-toolbar">
+                      <span class="interactive-status" id="annexAStatus">0 / 11 criteria evaluated</span>
+                      <button type="button" class="action-btn" id="resetAnnexABtn">Reset Checklist</button>
+                    </div>
+                    <div id="annexAChecklistContainer"></div>
+                  </div>
+                </div>
+
+                <div class="sub-block" id="cat2-annex-b">
+                  <h4>Annex-B: Grand Round Sessions / Case Management Reporting Format (Interactive)</h4>
+                  <div class="interactive-box">
+                    <div class="interactive-toolbar">
+                      <span class="interactive-status">Saved locally in browser</span>
+                      <button type="button" class="action-btn" id="resetAnnexBBtn">Clear Form</button>
+                    </div>
+                    <div class="form-grid">
+                      <div class="field-group"><label>Hospital / Facility Name</label><input type="text" class="inward-field" data-save-key="b_facility" placeholder="Enter hospital/facility name" /></div>
+                      <div class="field-group"><label>Department Name</label><input type="text" class="inward-field" data-save-key="b_dept" placeholder="Enter department name" /></div>
+                      <div class="field-group"><label>Title of the Grand Round / Case Management</label><input type="text" class="inward-field" data-save-key="b_title" placeholder="Case/session title" /></div>
+                      <div class="field-group"><label>Venue (Place)</label><input type="text" class="inward-field" data-save-key="b_venue" placeholder="Hall / ward / room" /></div>
+                      <div class="field-group"><label>Date (dd/mm/yy)</label><input type="text" class="inward-field" data-save-key="b_date" placeholder="dd/mm/yy" /></div>
+                      <div class="field-group"><label>Duration (hh:mm:ss)</label><input type="text" class="inward-field" data-save-key="b_dur" placeholder="e.g. 00:45:00" /></div>
+                      <div class="field-group"><label>Presenter(s) Name (First, Middle, Last)</label><input type="text" class="inward-field" data-save-key="b_presenter" /></div>
+                      <div class="field-group"><label>Moderator(s) Name (First, Middle, Last)</label><input type="text" class="inward-field" data-save-key="b_moderator" /></div>
+                    </div>
+                    <div class="form-grid">
+                      <div class="field-group"><label>Brief Case Summary</label><textarea class="inward-textarea" data-save-key="b_summary"></textarea></div>
+                      <div class="field-group"><label>Objective(s)</label><textarea class="inward-textarea" data-save-key="b_obj"></textarea></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sub-block" id="cat2-annex-c-l">
+                  <h4>Annexes C–L Summary &amp; Category II Definitions</h4>
+                  <p><strong>Annex-C:</strong> Grand Round / Case Management Attendance (No, Title [Dr, Prof, Nr], Full Name in BLOCK LETTERS, Profession, Department(s) Represented, Remark; signed by Department Head).</p>
+                  <p><strong>Annex-D &amp; E:</strong> Brief Communication (Morning Sessions / Journal Club) Reporting &amp; Weekly Friday Attendance Format (Service Unit(s)).</p>
+                  <p><strong>Annex-F &amp; G:</strong> Seminar / Panel Discussion Reporting &amp; Attendance Format.</p>
+                  <p><strong>Annex-H &amp; I:</strong> Workshop Reporting &amp; Attendance Format.</p>
+                  <p><strong>Annex-J:</strong> Research / Case Report Reporting Format (Title, Date Published, Journal name/volume/issue/website, Type, PI, Collaborators, Abstract/DOI/URL, Objectives, Applicant signature).</p>
+                  <p><strong>Annex-K &amp; L:</strong> Educational Visit Reporting (Place, Duration from/to, Summary, Objectives, Post-visit expectations &amp; deliverables) &amp; Attendance Format.</p>
+
+                  <h5>Category II CPD Activities Definitions &amp; Evidence Matrix</h5>
+                  <div class="table-wrap">
+                    <table class="cpd-table">
+                      <thead><tr><th>Sub-Category</th><th>Activity / Description</th><th>Documentation</th><th>Evidence Required</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>Research publication</strong></td><td>Principal/co-author/editor/reviewer of peer-reviewed journal article, book, or book chapter</td><td>Journal front page, abstract/article, authors, date, DOI or URL</td><td>Certificate with CEU</td></tr>
+                        <tr><td><strong>Thesis advisor</strong></td><td>Guides and mentors graduate research and thesis/dissertation writing</td><td>Assignment letter from institution</td><td>Letter / Certificate with CEU</td></tr>
+                        <tr><td><strong>External examiner</strong></td><td>Independent academic evaluating postgraduate thesis/dissertation defense</td><td>Invitation and/or recognition letter</td><td>Letter / Certificate with CEU</td></tr>
+                        <tr><td><strong>Guest / occasional lecturer</strong></td><td>Invited expert/scholar teaching class or lecture at accredited institution</td><td>Invitation &amp; agreement letter + course outline</td><td>Letter / Certificate with CEU</td></tr>
+                        <tr><td><strong>Scientific conference</strong></td><td>Oral or poster presentation or attendance on scientific findings/best practices</td><td>Abstract acceptance, recognition or participation letter</td><td>Letter / Certificate with CEU</td></tr>
+                        <tr><td><strong>TWG modules / eLearning</strong></td><td>Multidisciplinary team developing training modules or eLearning courses</td><td>TWG assignment list/letter</td><td>Certificate with contact hour / CEU</td></tr>
+                        <tr><td><strong>Workshop / Seminar / Webinar</strong></td><td>Facilitating or attending scope-relevant workshop, seminar, or webinar</td><td>Attendance list &amp; schedule/poster</td><td>Certificate with contact hour / CEU</td></tr>
+                        <tr><td><strong>Morning session</strong></td><td>Patient-based clinical reasoning and night-status review session</td><td>Participant attendance list</td><td>Summarized bi-annual letter with CEU</td></tr>
+                        <tr><td><strong>Journal club</strong></td><td>Scheduled discussion of scientific literature for critical appraisal skills</td><td>Participant attendance list</td><td>Summarized bi-annual letter with CEU</td></tr>
+                        <tr><td><strong>Grand round session</strong></td><td>Multidisciplinary case-centered learning on unique or difficult cases</td><td>Participant attendance list</td><td>Summarized bi-annual letter with CEU</td></tr>
+                        <tr><td><strong>Structured health education</strong></td><td>Planned individual/community education promoting health knowledge &amp; skills</td><td>Attendance list &amp; program schedule</td><td>Summarized bi-annual letter with CEU</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              `
+            }
+          ]
+        },
+
+        digital: {
+          id: "digital",
+          badge: "Guideline 3 • Mar/Jun 2025",
+          title: "Digital Learning Guide for CPD Program",
+          subtitle: "Ministry of Health – Ethiopia • Addis Ababa • March 2025 / Endorsed June 2025 • HRDI-LEO",
+          chips: [
+            "490,016 Total Health Workforce (2017 EFY)",
+            "Sections 1–8 • Governance, DLU, ADDIE, LMS, iHRIS & AI",
+            "Appendices A–H (55-Item Course Evaluation Checklist)"
+          ],
+          summary: "Sets standards and governance for digital and blended CPD in Ethiopia, covering the Digital Learning Unit (DLU), instructional design (ADDIE, micro-teaching 10–30 min, ≤30 min sessions, ≤8 linear sessions), infrastructure & DRP, LMS/iHRIS integration, AI, data security, accreditation, and Appendices A–H.",
+          sections: [
+            {
+              id: "dig-frontmatter",
+              title: "Foreword, Executive Summary, Acknowledgements & Abbreviations",
+              html: `
+                <div class="stat-grid">
+                  <div class="stat-card">
+                    <div class="stat-value">490,016</div>
+                    <div class="stat-label">Total Health Workforce in Ethiopia (as of 2017 EFY)</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-value">181,872</div>
+                    <div class="stat-label">Public Health Sector Workforce (end of 2020, MoH fact sheet)</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-value">307 / 37</div>
+                    <div class="stat-label">CPD Providers / Accreditors entering the CPD system</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-value">10–30 min</div>
+                    <div class="stat-label">Micro-teaching duration (max ~30 min/session, ≤8 linear sessions)</div>
+                  </div>
+                </div>
+
+                <h4>Foreword</h4>
+                <p>Continuing Professional Development (CPD) is mandatory for license renewal in Ethiopia. While Category II CPD and digital learning expand access, vast geography, workforce scale, program relegation, and fraud/forgery require clear standards. This guide establishes platform requirements, system integration, accreditation criteria, and accountability. <strong>Assegid Samuel</strong>, Lead Executive Officer, HRDI LEO, Ministry of Health, Ethiopia.</p>
+
+                <div class="sub-block">
+                  <h4>Executive Summary</h4>
+                  <p>With <strong>490,016</strong> health workers as of 2017 EFY, conventional face-to-face CPD alone cannot reach everyone equitably. Digital learning leverages online platforms, interactive media, virtual simulations, and mobile apps (including offline access) for flexible, self-paced, and collaborative learning with feedback and adaptive pathways.</p>
+                </div>
+
+                <div class="sub-block">
+                  <h4>Acknowledgements &amp; Key Abbreviations</h4>
+                  <p>Developed with JSI/L10K SSD, Jhpiego/HWIP, AMREF-Health Africa, Professional Associations (EMA, Midwives, Anesthetists), and MoH HRDI, Digital Health &amp; IT teams. Key abbreviations: <strong>ADDIE</strong>, <strong>AI</strong>, <strong>AR</strong>, <strong>CPD</strong>, <strong>DRP</strong>, <strong>ECL</strong>, <strong>iHRIS</strong>, <strong>LMS</strong>, <strong>MoH</strong>, <strong>RMNCAH</strong>, <strong>SCORM</strong>, <strong>SMART</strong>, <strong>UHC</strong>, <strong>VR</strong>, <strong>WHO</strong>.</p>
+                </div>
+              `
+            },
+            {
+              id: "dig-sec-1-4",
+              title: "Sections 1–4: Introduction, Rationale, Scope & Objectives",
+              html: `
+                <h4>1. Introduction &amp; 2. Rationale</h4>
+                <p>Supports ~181,872 public sector health professionals (end of 2020) and 307 CPD providers / 37 accreditors via online platforms, offline-capable mobile apps, digital modules, and virtual resources while standardizing content, accreditation, system integration, and accountability.</p>
+                <div class="sub-block">
+                  <h4>3. Scope &amp; 4. Objectives</h4>
+                  <p>Applies to MoH, RHBs, regulatory bodies, CPD accreditors, CPD providers, and health professionals. Aims to guide the digital learning lifecycle, enforce standards/regulations/privacy, define tools and infrastructure, guide LMS/iHRIS integration, and sustain M&amp;E.</p>
+                </div>
+              `
+            },
+            {
+              id: "dig-sec-5",
+              title: "Section 5: Governance & Digital Learning Unit (DLU)",
+              html: `
+                <p>CPD providers must maintain an <strong>LMS</strong>, <strong>dedicated server</strong> and tools, <strong>separate digital learning plan</strong>, <strong>digital learning trained team</strong>, <strong>regular backups</strong>, and <strong>learner data security</strong>, verified by accreditors with MoH CPD and Digital Health LEOs.</p>
+                <p>Each provider must establish a <strong>Digital Learning Unit (DLU)</strong> with e-learning content developers, digital learning designers, and e-learning panels responsible for diverse expertise, guideline adherence, infrastructure management, learner support, continuous improvement, inclusion, and partnerships.</p>
+              `
+            },
+            {
+              id: "dig-sec-6",
+              title: "Section 6: Content Design, Approaches, Infrastructure, Tools, Security & Accreditation (6.1–6.11)",
+              html: `
+                <div class="sub-block" id="dig-6-1">
+                  <h4>6.1 Course Design &amp; Development (ADDIE / Waterfall / Rapid Prototyping)</h4>
+                  <p>Requires SMEs, instructional design models (ADDIE, Waterfall, Rapid Prototyping), standards (SCORM, AICC, WCAG accessibility), meaningful tasks, inquiry-based discussions, internal coherence, and inclusive design. The CPD team forms a <strong>three-member ad hoc committee</strong> of MoH staff to review digital learning course materials and recommend improvements.</p>
+                </div>
+
+                <div class="sub-block" id="dig-6-2">
+                  <h4>6.2 Digital Learning Approaches</h4>
+                  <p>Covers <strong>Synchronous</strong> (real-time) and <strong>Asynchronous</strong> (self-paced or facilitator-led) digital learning, plus <strong>Blended Learning</strong> models: <strong>Face-to-Face Driver Model</strong>, <strong>Flex Model</strong>, <strong>Rotation Model (Flipped Classroom Model)</strong>, and <strong>Online Driver Model</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="dig-6-3">
+                  <h4>6.3 Types of Digital Learning Contents</h4>
+                  <p>Each e-learning lesson session is limited to a <strong>maximum of ~30 minutes</strong> in a linear sequence of <strong>not more than 8 sessions</strong>. Content types include interactive digital courses, <strong>Simple Digital Learning Resources</strong> (documents, slides, videos, audio/podcasts), <strong>Virtual Learning</strong> (live video conference/webinars), <strong>Gamification</strong>, <strong>Social/Collaborative Learning</strong>, <strong>Adaptive AI Learning</strong>, and <strong>E-tutoring / E-mentoring</strong>.</p>
+                </div>
+
+                <div class="sub-block" id="dig-6-4">
+                  <h4>6.4–6.5 Infrastructure, Cybersecurity, DRP &amp; Responsibilities</h4>
+                  <p>Cloud (e.g., Ethio telecom) or on-premises hosting with firewalls, Intrusion Detection Systems (IDS), encryption in transit and at rest, automated backups, tested <strong>Disaster Recovery Plan (DRP)</strong> simulations <strong>at least twice a year</strong>, and <strong>24/7 technical support</strong>. MoH leads central infrastructure, interoperability standards, and RHB capacity; providers manage scalable delivery, backups, DRP, and 24/7 operations.</p>
+                </div>
+
+                <div class="sub-block" id="dig-6-6">
+                  <h4>6.6 Tools (LMS, Authoring, Collaboration, AI, VR/AR) &amp; Delivery</h4>
+                  <p><strong>LMS:</strong> Open-source recommended (<strong>Moodle, Open edX, Chamilo, Canvas, ILIAS, ATutor</strong>) vs. proprietary (Blackboard, CERTPOINT, Desire2Learn, eCollege, Edmodo, EduNxt, Engrad) with SCORM, analytics, and APIs. Includes <strong>Authoring Tools</strong>, <strong>Collaboration Tools</strong>, <strong>AI</strong> (adaptive pathways, intelligent tutoring, chatbots, accessibility, analytics), <strong>VR/AR/Multimedia studio/Digital repository</strong>, 5 development steps (Needs Assessment, SMART Objectives, Content Planning, Storyboarding, Content Development), and inclusive delivery (file, print, audio, Braille, gender equity).</p>
+                </div>
+
+                <div class="sub-block" id="dig-6-7">
+                  <h4>6.7–6.11 Privacy &amp; Security (a–n), QA &amp; M&amp;E (a–j), Accreditation (a–f), Approval &amp; IP (a–g)</h4>
+                  <p><strong>Privacy &amp; Security (a–n):</strong> SSL/TLS, SFTP, role-based access, account hygiene, backups, consent, audits, patches, privacy agreement, and ICT policy. <strong>QA &amp; M&amp;E (a–j):</strong> DLU QA guidelines, self-assessment, MoH reporting, internal/external review, continuous feedback. <strong>Accreditation (a–f):</strong> 6-step process, post-accreditation compliance, low-bandwidth/mobile/offline access, national priorities (RMNCAH, UHC), and OpenWHO benchmarks. <strong>Approval &amp; Certificates:</strong> Course approval/cancellation by CPD team/committee; certificates include <strong>logo, QR code/barcode, and stamp</strong>. <strong>IP &amp; Copyrights (a–g):</strong> Copyright permissions (Appendix G), OER promotion, original/licensed media, and non-discriminatory content.</p>
+                </div>
+              `
+            },
+            {
+              id: "dig-sec-7",
+              title: "Section 7: Standards, Implementation & iHRIS/LMS Integration (7.1–7.5)",
+              html: `
+                <h4>7.1–7.2 Design &amp; Development Standards</h4>
+                <p>Modular competency structure using <strong>Spiral Curriculum Model</strong>, <strong>Theory of Elaboration</strong>, <strong>Prerequisite Framework</strong>, and <strong>Community of Inquiry</strong>; <strong>micro-teaching (10–30 minutes delivery duration; shorter is better)</strong>; multimedia; and <strong>nine events of instruction</strong> / ECL with in-process QA and pilot testing.</p>
+                <div class="sub-block" id="dig-7-3">
+                  <h4>7.3–7.4 Implementation &amp; iHRIS/LMS System Integration</h4>
+                  <p>Covers Category I &amp; II rollout, webinar rehearsal and 2–3 reminders, inclusive access, and 5-phase integration with <strong>iHRIS</strong> and LMS via APIs and SSO (Integration Plan/Assessment, System Compatibility, Integration Design, Development &amp; Testing, Performance Monitoring).</p>
+                </div>
+                <div class="sub-block" id="dig-7-5">
+                  <h4>7.5 Six Types of Learner Support</h4>
+                  <p><strong>7.5.1 Proactive</strong>, <strong>7.5.2 Reactive / Real-Time</strong>, <strong>7.5.3 Personalized</strong>, <strong>7.5.4 Community</strong>, <strong>7.5.5 Technical</strong>, and <strong>7.5.6 User Manual / References</strong>.</p>
+                </div>
+              `
+            },
+            {
+              id: "dig-sec-8-refs",
+              title: "Section 8: Guideline Review & References",
+              html: `
+                <p>Reviewed periodically to align with national and international CPD demands. References include HRH Strategic and Investment Plan (2016–2022 / 2024–2030), ACCME, AACN, WHO Digital Education for Health Workforce Development, EACCME, Quality Matters (QM), WFME, CPD Guideline 2018, and MoE Institutional e-Learning Policy Guideline (leGHEI, 2023).</p>
+              `
+            },
+            {
+              id: "dig-appendices",
+              title: "Appendices A–H (Including Interactive 55-Item Course Evaluation Checklist)",
+              html: `
+                <p><strong>Appendix A:</strong> Declaration Statement to Upload Electronic Course Material to LMS. <strong>Appendix B:</strong> ADDIE Model (Analysis, Design, Development, Implementation, Evaluation). <strong>Appendix C:</strong> Blended Learning Models (F2F Driver, Flex, Rotation/Flipped Classroom, Online Driver). <strong>Appendix D:</strong> Stakeholder Roles (MoH &amp; Steering Committee, RHBs/RRBs, Accreditors, Providers/DLU, Associations, Partners, Health Professionals). <strong>Appendix E:</strong> Category I vs. Category II Digital Learning. <strong>Appendix F:</strong> Collaboration Tool &amp; AI Selection Criteria. <strong>Appendix G:</strong> Sample Copyright Permissions Request Letter.</p>
+
+                <div class="sub-block" id="dig-app-h">
+                  <h4>Appendix H: Digital Learning Course Evaluation Checklist (55 Items &amp; Accreditor Decision)</h4>
+                  <p><em>Filled by the accreditor for submitted offline/digital eCourse packages across Overall Design, Syllabus, and Session Design/Navigation/Summative Assessment.</em></p>
+                  <div class="interactive-box">
+                    <div class="interactive-toolbar">
+                      <span class="interactive-status" id="appHStatus">0 / 55 items evaluated</span>
+                      <button type="button" class="action-btn" id="resetAppHBtn">Reset Evaluation</button>
+                    </div>
+
+                    <div class="form-grid">
+                      <div class="field-group"><label>Course Title</label><input type="text" class="inward-field" data-save-key="h_title" placeholder="Enter course title" /></div>
+                      <div class="field-group"><label>Date Submitted</label><input type="text" class="inward-field" data-save-key="h_date" placeholder="dd/mm/yyyy" /></div>
+                      <div class="field-group"><label>Submitted By</label><input type="text" class="inward-field" data-save-key="h_by" placeholder="Provider / institution" /></div>
+                      <div class="field-group"><label>Contact Person (Name, Phone, Email)</label><input type="text" class="inward-field" data-save-key="h_contact" placeholder="Name / Phone / Email" /></div>
+                      <div class="field-group"><label>Name of Accreditor</label><input type="text" class="inward-field" data-save-key="h_accreditor" placeholder="Accrediting body" /></div>
+                      <div class="field-group"><label>Contact Address</label><input type="text" class="inward-field" data-save-key="h_addr" placeholder="Address / contact details" /></div>
+                    </div>
+
+                    <div id="appHChecklistContainer"></div>
+
+                    <div class="sub-block">
+                      <h5>Accreditor Decision</h5>
+                      <div class="status-pill-group" id="appHDecisionGroup">
+                        <button type="button" class="choice-btn" data-decision="Approved">Approved</button>
+                        <button type="button" class="choice-btn" data-decision="Approvable with minor revision">Approvable with minor revision</button>
+                        <button type="button" class="choice-btn" data-decision="Approvable with major revision">Approvable with major revision</button>
+                        <button type="button" class="choice-btn" data-decision="Disapproved">Disapproved</button>
+                      </div>
+                      <div class="field-group" style="margin-top:10px;">
+                        <label>General Comment</label>
+                        <textarea class="inward-textarea" data-save-key="h_general_comment" placeholder="Enter general accreditor comments..."></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `
+            }
+          ]
+        }
+      };
+
+      const DOC_ORDER = ["directive", "cat2", "digital"];
+
+      /* --------------------------------------------------------------------
+         2. CHECKLIST ITEMS FOR ANNEX-A (11) & APPENDIX H (55)
+         -------------------------------------------------------------------- */
+      const ANNEX_A_ITEMS = [
+        "Name of the applicant (Individual or department)",
+        "Title of the Category II CPD Activity is well written?",
+        "Venue (Place) is known",
+        "Date (dd/mm/yy) is written",
+        "Duration of the grand round (hh:mm:ss) is written",
+        "Presenter(s) full name (First, Middle, and Last) is well written",
+        "Author(s) name (First, Middle, and Last) for a book, research, a case report is well written?",
+        "Objective(s) of the Category II CPD Activity is identified and listed",
+        "Brief Summary of the Category II CPD Activity (Optional) is documented",
+        "List of Names of Participants (First, Middle, and Last) with their signature is documented",
+        "Is the application form authorized by the applicant (full name, signature, and title for departments)"
+      ];
+
+      const APPENDIX_H_ITEMS = [
+        "[Overall Design] The course/module is developed based on need assessment",
+        "[Overall Design] The module/course has clearly written syllabus that provide basic information about the course/module",
+        "[Overall Design] The course/module is organized in manageable session (not take more than 30 min)",
+        "[Overall Design] The session in the module are organized logical sequenced",
+        "[Syllabus] Course description is precise and informative to learners",
+        "[Syllabus] The module/course syllabus has the following basic components",
+        "[Syllabus] Module/course name",
+        "[Syllabus] Module/course code (To be assigned upon accreditation)",
+        "[Syllabus] Continuing education unit is allocated for the course",
+        "[Syllabus] Target audience",
+        "[Syllabus] Prerequisite skills in the use of technology are indicated (as needed)",
+        "[Syllabus] Modules/course description: that describe the main focus area, scope of the course/module and link with the core competencies",
+        "[Syllabus] Learning outcome (5-6) written in outcome level, measurable and observable",
+        "[Syllabus] Teaching learning methods and activities",
+        "[Syllabus] Delivery modality of the course (Instructor lead or self-paced)",
+        "[Syllabus] If blended, shows clear structure how to engage in the face to face session",
+        "[Syllabus] Learning resources",
+        "[Syllabus] All technology requirements (including hardware, browser, software, etc.) Are specified.",
+        "[Syllabus] Information is provided to trainees on how to communicate with the online instructor and course provider.",
+        "[Syllabus] Learning assessment methods (formative, summative)",
+        "[Syllabus] Requirement for earning CEU and certification",
+        "[Session Design] Course/module evaluation methods",
+        "[Session Design] Title/topic of the session",
+        "[Session Design] Session introduction and Session objectives",
+        "[Session Design] Objective instruction written using SMART criteria",
+        "[Session Design] Introductory activity to stimulate learners",
+        "[Session Design] Alignment content",
+        "[Session Design] Alignment Method",
+        "[Session Design] Alignment Assessment",
+        "[Text] The core content is accurate, succinct and logical",
+        "[Text] Text written on screen is easy to read.",
+        "[Text] Conversational 'Plain English' is used throughout.",
+        "[Text] White space is used to help learners scan text.",
+        "[Text] Headers and font are consistent throughout.",
+        "[Text] Font color will contrast with background",
+        "[Audio-Visuals] Support text and help convey the message on the screen (multimedia effect).",
+        "[Audio-Visuals] Audio contents are clearly audible",
+        "[Audio-Visuals] Video contents are clear and visible",
+        "[Audio-Visuals] Audio, video and texts message are synchronized (spatial and temporal contiguity effect, modality, redundancy)",
+        "[Audio-Visuals] Follow appropriate copyrights",
+        "[Interactivity] Use a variety of interactivity to allow learners to maximally engage in to the learning materials",
+        "[Interactivity] Learning activity instructions and prompts are clear and consistent throughout.",
+        "[Interactivity] The session includes a variety of methods to monitor and assess progress of learning",
+        "[Interactivity] A session has a summary that highlights key points and linked with the learning objectives",
+        "[Interactivity] A session has additional resources for further reading",
+        "[Interactivity] A session has an activity to be completed and submitted by learners for summative assessment",
+        "[Interactivity] Content of the course always visible and searchable",
+        "[Interactivity] Where appropriate, learners can navigate freely, to enable exploration and choice.",
+        "[Navigation] Navigation is effective enough to give freedom for learners",
+        "[Navigation] The navigation is predictable. It is consistent in position, name and function throughout.",
+        "[Navigation] The navigable menu is available to the learner throughout the course that includes the structure and title of the course.",
+        "[Navigation] There are no more than two levels of menu (Topic, Sub-topic).",
+        "[Navigation] The navigation throughout the course includes: Menu/Back/Forward/Replay/Progress/Help/Glossary/Resources/Exit.",
+        "[Navigation] The navigation is responsive across different platforms (PC, tablet, smartphone etc.)",
+        "[Navigation] Links and hyperlinks properly work?",
+        "[Summative Assessment] There is a summative assessment to determine competency of learners using a defined cut off point."
+      ];
+
+      /* --------------------------------------------------------------------
+         3. STATE MANAGEMENT WITH SAFE FALLBACK & LOCALSTORAGE PERSISTENCE
+         -------------------------------------------------------------------- */
+      const STORAGE_KEY = "ethiopia_moh_cpd_portal_v3";
+
+      const state = {
+        activeDoc: "directive",
+        activeSectionId: "",
+        theme: "light",
+        tocCollapsed: false,
+        tocGroupExpanded: {
+          directive: true,
+          cat2: true,
+          digital: true
+        },
+        readSections: {},
+        bookmarks: [],
+        formValues: {},
+        checklistChecked: {},
+        checklistChoice: {},
+        appHDecision: ""
+      };
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && CPD_DOCUMENTS[parsed.activeDoc]) {
+            state.activeDoc = parsed.activeDoc;
+          }
+          if (parsed && typeof parsed.activeSectionId === "string") {
+            state.activeSectionId = parsed.activeSectionId;
+          }
+          if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
+            state.theme = parsed.theme;
+          }
+          if (parsed && typeof parsed.tocCollapsed === "boolean") {
+            state.tocCollapsed = parsed.tocCollapsed;
+          }
+          if (parsed && parsed.tocGroupExpanded && typeof parsed.tocGroupExpanded === "object") {
+            state.tocGroupExpanded = {
+              directive: parsed.tocGroupExpanded.directive !== false,
+              cat2: parsed.tocGroupExpanded.cat2 !== false,
+              digital: parsed.tocGroupExpanded.digital !== false
+            };
+          }
+          if (parsed && parsed.readSections && typeof parsed.readSections === "object") {
+            state.readSections = parsed.readSections;
+          }
+          if (parsed && Array.isArray(parsed.bookmarks)) {
+            state.bookmarks = parsed.bookmarks;
+          }
+          if (parsed && parsed.formValues && typeof parsed.formValues === "object") {
+            state.formValues = parsed.formValues;
+          }
+          if (parsed && parsed.checklistChecked && typeof parsed.checklistChecked === "object") {
+            state.checklistChecked = parsed.checklistChecked;
+          }
+          if (parsed && parsed.checklistChoice && typeof parsed.checklistChoice === "object") {
+            state.checklistChoice = parsed.checklistChoice;
+          }
+          if (parsed && typeof parsed.appHDecision === "string") {
+            state.appHDecision = parsed.appHDecision;
+          }
+        } catch (_err) {
+          // Safe fallback to defaults
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         4. DOM REFERENCES & RENDERING HELPERS
+         -------------------------------------------------------------------- */
+      const workspaceEl = document.getElementById("workspace");
+      const tocListEl = document.getElementById("tocList");
+      const tocFilterInputEl = document.getElementById("tocFilterInput");
+      const tocProgressTextEl = document.getElementById("tocProgressText");
+      const tocProgressFillEl = document.getElementById("tocProgressFill");
+      const tocDocLabelEl = document.getElementById("tocDocLabel");
+      const tocToggleIconEl = document.getElementById("tocToggleIcon");
+      const docStageEl = document.getElementById("docStage");
+      const searchInputEl = document.getElementById("globalSearchInput");
+      const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+      const searchMatchCountEl = document.getElementById("searchMatchCount");
+      const prevMatchBtnEl = document.getElementById("prevMatchBtn");
+      const nextMatchBtnEl = document.getElementById("nextMatchBtn");
+      const searchAllDocsToggleEl = document.getElementById("searchAllDocsToggle");
+      const themeToggleBtnEl = document.getElementById("themeToggleBtn");
+      const themeIconEl = document.getElementById("themeIcon");
+      const themeLabelEl = document.getElementById("themeLabel");
+      const toggleTocBtnEl = document.getElementById("toggleTocBtn");
+      const bookmarkCountEl = document.getElementById("bookmarkCount");
+      const openBookmarksBtnEl = document.getElementById("openBookmarksBtn");
+      const bookmarksModalEl = document.getElementById("bookmarksModal");
+      const closeBookmarksBtnEl = document.getElementById("closeBookmarksBtn");
+      const bookmarksBodyEl = document.getElementById("bookmarksBody");
+
+      let searchMatches = [];
+      let currentMatchIndex = -1;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function applyTheme(themeName) {
+        state.theme = themeName === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        if (state.theme === "dark") {
+          themeIconEl.textContent = "☀️";
+          themeLabelEl.textContent = "Light";
+        } else {
+          themeIconEl.textContent = "🌙";
+          themeLabelEl.textContent = "Dark";
+        }
+        persistState();
+      }
+
+      function applyTocState() {
+        const isOpen = !state.tocCollapsed;
+        workspaceEl.classList.toggle("toc-collapsed", !isOpen);
+        toggleTocBtnEl.setAttribute("aria-expanded", String(isOpen));
+        tocToggleIconEl.textContent = isOpen ? "▾" : "▸";
+      }
+
+      function setActiveSectionVisual(sectionId) {
+        state.activeSectionId = sectionId || "";
+        persistState();
+        tocListEl.querySelectorAll(".toc-link").forEach((el) => {
+          el.classList.toggle("active", el.dataset.targetId === state.activeSectionId);
+        });
+      }
+
+      function scrollElementIntoClearView(el) {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const clearance = 28;
+        const targetY = window.scrollY + rect.top - clearance;
+        window.scrollTo({
+          top: Math.max(0, targetY),
+          behavior: "smooth"
+        });
+      }
+
+      function isBookmarked(docId, sectionId) {
+        return state.bookmarks.some((b) => b.docId === docId && b.sectionId === sectionId);
+      }
+
+      function toggleBookmark(docId, sectionId, title) {
+        const idx = state.bookmarks.findIndex((b) => b.docId === docId && b.sectionId === sectionId);
+        if (idx >= 0) {
+          state.bookmarks.splice(idx, 1);
+        } else {
+          state.bookmarks.push({ docId, sectionId, title });
+        }
+        persistState();
+        updateBookmarkCount();
+        renderActiveGuideline(false);
+      }
+
+      function updateBookmarkCount() {
+        bookmarkCountEl.textContent = String(state.bookmarks.length);
+      }
+
+      function renderBookmarksModal() {
+        bookmarksBodyEl.innerHTML = "";
+        if (state.bookmarks.length === 0) {
+          bookmarksBodyEl.innerHTML = `<p>No bookmarks saved yet. Click <strong>☆ Bookmark</strong> on any section card to bookmark it.</p>`;
+          return;
+        }
+        state.bookmarks.forEach((bm) => {
+          const item = document.createElement("div");
+          item.className = "bookmark-item";
+
+          const jumpBtn = document.createElement("button");
+          jumpBtn.type = "button";
+          jumpBtn.className = "bookmark-jump";
+          const docBadge = CPD_DOCUMENTS[bm.docId] ? CPD_DOCUMENTS[bm.docId].badge : bm.docId;
+          jumpBtn.textContent = `[${docBadge}] ${bm.title}`;
+          jumpBtn.addEventListener("click", () => {
+            bookmarksModalEl.classList.remove("open");
+            switchGuideline(bm.docId, bm.sectionId);
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "action-btn";
+          delBtn.textContent = "Remove";
+          delBtn.addEventListener("click", () => {
+            toggleBookmark(bm.docId, bm.sectionId, bm.title);
+            renderBookmarksModal();
+          });
+
+          item.appendChild(jumpBtn);
+          item.appendChild(delBtn);
+          bookmarksBodyEl.appendChild(item);
+        });
+      }
+
+      function updateTocProgress(doc) {
+        const total = doc.sections.length;
+        const readCount = doc.sections.filter((s) => Boolean(state.readSections[s.id])).length;
+        const pct = total > 0 ? Math.round((readCount / total) * 100) : 0;
+        tocProgressTextEl.textContent = `${pct}% (${readCount}/${total})`;
+        tocProgressFillEl.style.width = `${pct}%`;
+
+        tocListEl.querySelectorAll(".toc-link").forEach((link) => {
+          link.classList.toggle("read-section", Boolean(state.readSections[link.dataset.targetId]));
+        });
+      }
+
+      function renderToc(currentDoc) {
+        tocDocLabelEl.textContent = currentDoc.badge;
+        tocListEl.innerHTML = "";
+        const filterVal = tocFilterInputEl.value.trim().toLowerCase();
+        let anyVisibleItem = false;
+
+        DOC_ORDER.forEach((docKey) => {
+          const doc = CPD_DOCUMENTS[docKey];
+          const isCurrent = docKey === currentDoc.id;
+
+          const matchingSections = doc.sections.filter((sec) => {
+            if (!filterVal) return true;
+            return (
+              sec.title.toLowerCase().includes(filterVal) ||
+              doc.title.toLowerCase().includes(filterVal) ||
+              doc.badge.toLowerCase().includes(filterVal)
+            );
+          });
+
+          if (filterVal && matchingSections.length === 0) {
+            return;
+          }
+
+          anyVisibleItem = true;
+
+          const groupEl = document.createElement("div");
+          groupEl.className = "toc-doc-group";
+
+          const expanded = filterVal ? true : Boolean(state.tocGroupExpanded[docKey]);
+
+          const triggerBtn = document.createElement("button");
+          triggerBtn.type = "button";
+          triggerBtn.className = "toc-doc-trigger" + (isCurrent ? " is-current-doc" : "");
+          triggerBtn.setAttribute("aria-expanded", String(expanded));
+          triggerBtn.innerHTML = `
+            <span>${escapeHtml(doc.badge)} (${matchingSections.length})</span>
+            <span class="toc-chevron">▾</span>
+          `;
+
+          const itemsContainer = document.createElement("div");
+          itemsContainer.className = "toc-group-items" + (expanded ? "" : " collapsed");
+
+          triggerBtn.addEventListener("click", () => {
+            const nextExp = !state.tocGroupExpanded[docKey];
+            state.tocGroupExpanded[docKey] = nextExp;
+            persistState();
+            triggerBtn.setAttribute("aria-expanded", String(nextExp));
+            itemsContainer.classList.toggle("collapsed", !nextExp);
+          });
+
+          matchingSections.forEach((sec) => {
+            const a = document.createElement("a");
+            a.href = `#${sec.id}`;
+            a.className = "toc-link";
+            a.dataset.targetId = sec.id;
+            a.dataset.docId = docKey;
+            a.textContent = sec.title;
+
+            if (state.readSections[sec.id]) {
+              a.classList.add("read-section");
+            }
+            if (isCurrent && state.activeSectionId === sec.id) {
+              a.classList.add("active");
+            }
+
+            a.addEventListener("click", (e) => {
+              e.preventDefault();
+              state.readSections[sec.id] = true;
+              persistState();
+
+              if (state.activeDoc !== docKey) {
+                switchGuideline(docKey, sec.id);
+              } else {
+                setActiveSectionVisual(sec.id);
+                updateTocProgress(currentDoc);
+                const target = document.getElementById(sec.id);
+                scrollElementIntoClearView(target);
+              }
+            });
+
+            itemsContainer.appendChild(a);
+          });
+
+          groupEl.appendChild(triggerBtn);
+          groupEl.appendChild(itemsContainer);
+          tocListEl.appendChild(groupEl);
+        });
+
+        if (!anyVisibleItem) {
+          tocListEl.innerHTML = `<div class="toc-empty-msg">No sections match "${escapeHtml(tocFilterInputEl.value.trim())}".</div>`;
+        }
+
+        updateTocProgress(currentDoc);
+      }
+
+      function buildChecklist(container, items, prefix, choices, statusElId) {
+        if (!container) return;
+        container.innerHTML = "";
+        let evaluated = 0;
+
+        items.forEach((text, idx) => {
+          const num = idx + 1;
+          const key = `${prefix}_${num}`;
+          const checked = Boolean(state.checklistChecked[key]);
+          const chosen = state.checklistChoice[key] || "";
+          if (checked || chosen) evaluated++;
+
+          const row = document.createElement("div");
+          row.className = "check-row-item";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = checked;
+          cb.setAttribute("aria-label", `Checklist item ${num}`);
+          cb.addEventListener("change", () => {
+            state.checklistChecked[key] = cb.checked;
+            persistState();
+            buildChecklist(container, items, prefix, choices, statusElId);
+          });
+
+          const desc = document.createElement("div");
+          desc.innerHTML = `<strong>${num}.</strong> ${escapeHtml(text)}`;
+
+          const group = document.createElement("div");
+          group.className = "status-pill-group";
+          choices.forEach((cLabel) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn" + (chosen === cLabel ? " selected" : "");
+            btn.textContent = cLabel;
+            btn.addEventListener("click", () => {
+              const nextVal = state.checklistChoice[key] === cLabel ? "" : cLabel;
+              state.checklistChoice[key] = nextVal;
+              if (nextVal) {
+                state.checklistChecked[key] = true;
+              }
+              persistState();
+              buildChecklist(container, items, prefix, choices, statusElId);
+            });
+            group.appendChild(btn);
+          });
+
+          row.appendChild(cb);
+          row.appendChild(desc);
+          row.appendChild(group);
+          container.appendChild(row);
+        });
+
+        const statusEl = document.getElementById(statusElId);
+        if (statusEl) {
+          statusEl.textContent = `${evaluated} / ${items.length} items evaluated`;
+        }
+      }
+
+      function hydrateInteractiveElements() {
+        buildChecklist(
+          document.getElementById("annexAChecklistContainer"),
+          ANNEX_A_ITEMS,
+          "annex_a",
+          ["Yes", "No"],
+          "annexAStatus"
+        );
+
+        buildChecklist(
+          document.getElementById("appHChecklistContainer"),
+          APPENDIX_H_ITEMS,
+          "app_h",
+          ["Yes", "No", "NA"],
+          "appHStatus"
+        );
+
+        docStageEl.querySelectorAll("[data-save-key]").forEach((field) => {
+          const key = field.getAttribute("data-save-key");
+          if (Object.prototype.hasOwnProperty.call(state.formValues, key)) {
+            field.value = state.formValues[key];
+          }
+          field.addEventListener("input", () => {
+            state.formValues[key] = field.value;
+            persistState();
+          });
+        });
+
+        const decisionGroup = document.getElementById("appHDecisionGroup");
+        if (decisionGroup) {
+          decisionGroup.querySelectorAll(".choice-btn").forEach((btn) => {
+            const dec = btn.getAttribute("data-decision");
+            btn.classList.toggle("selected", state.appHDecision === dec);
+            btn.addEventListener("click", () => {
+              state.appHDecision = state.appHDecision === dec ? "" : dec;
+              persistState();
+              decisionGroup.querySelectorAll(".choice-btn").forEach((b) => {
+                b.classList.toggle("selected", b.getAttribute("data-decision") === state.appHDecision);
+              });
+            });
+          });
+        }
+
+        const resetAnnexABtn = document.getElementById("resetAnnexABtn");
+        if (resetAnnexABtn) {
+          resetAnnexABtn.addEventListener("click", () => {
+            for (let i = 1; i <= ANNEX_A_ITEMS.length; i++) {
+              delete state.checklistChecked[`annex_a_${i}`];
+              delete state.checklistChoice[`annex_a_${i}`];
+            }
+            persistState();
+            hydrateInteractiveElements();
+          });
+        }
+
+        const resetAnnexBBtn = document.getElementById("resetAnnexBBtn");
+        if (resetAnnexBBtn) {
+          resetAnnexBBtn.addEventListener("click", () => {
+            Object.keys(state.formValues).forEach((k) => {
+              if (k.startsWith("b_")) delete state.formValues[k];
+            });
+            persistState();
+            hydrateInteractiveElements();
+          });
+        }
+
+        const resetAppHBtn = document.getElementById("resetAppHBtn");
+        if (resetAppHBtn) {
+          resetAppHBtn.addEventListener("click", () => {
+            for (let i = 1; i <= APPENDIX_H_ITEMS.length; i++) {
+              delete state.checklistChecked[`app_h_${i}`];
+              delete state.checklistChoice[`app_h_${i}`];
+            }
+            Object.keys(state.formValues).forEach((k) => {
+              if (k.startsWith("h_")) delete state.formValues[k];
+            });
+            state.appHDecision = "";
+            persistState();
+            hydrateInteractiveElements();
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         5. SEARCH WITH SAFE TEXT-NODE HIGHLIGHTING & PREV/NEXT NAVIGATION
+         -------------------------------------------------------------------- */
+      function clearSearchHighlights() {
+        docStageEl.querySelectorAll("mark.cpd-mark").forEach((mark) => {
+          const parent = mark.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+        docStageEl.querySelectorAll(".section-card.search-hit").forEach((card) => {
+          card.classList.remove("search-hit");
+        });
+      }
+
+      function highlightMatchesInNode(rootNode, queryLower) {
+        const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const pTag = node.parentElement ? node.parentElement.tagName : "";
+            if (pTag === "SCRIPT" || pTag === "STYLE" || pTag === "MARK" || pTag === "INPUT" || pTag === "TEXTAREA") {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const nodes = [];
+        let curr;
+        while ((curr = walker.nextNode())) {
+          nodes.push(curr);
+        }
+
+        let hitAny = false;
+        const qLen = queryLower.length;
+
+        nodes.forEach((txtNode) => {
+          const raw = txtNode.nodeValue;
+          const lower = raw.toLowerCase();
+          let pos = lower.indexOf(queryLower);
+          if (pos === -1) return;
+
+          hitAny = true;
+          const frag = document.createDocumentFragment();
+          let cursor = 0;
+
+          while (pos !== -1) {
+            if (pos > cursor) {
+              frag.appendChild(document.createTextNode(raw.slice(cursor, pos)));
+            }
+            const mark = document.createElement("mark");
+            mark.className = "cpd-mark";
+            mark.textContent = raw.slice(pos, pos + qLen);
+            frag.appendChild(mark);
+            searchMatches.push(mark);
+
+            cursor = pos + qLen;
+            pos = lower.indexOf(queryLower, cursor);
+          }
+
+          if (cursor < raw.length) {
+            frag.appendChild(document.createTextNode(raw.slice(cursor)));
+          }
+
+          txtNode.parentNode.replaceChild(frag, txtNode);
+        });
+
+        return hitAny;
+      }
+
+      function selectSearchMatch(idx, scrollToMatch) {
+        if (searchMatches.length === 0) return;
+        currentMatchIndex = ((idx % searchMatches.length) + searchMatches.length) % searchMatches.length;
+        searchMatches.forEach((m, i) => {
+          m.classList.toggle("current-match", i === currentMatchIndex);
+        });
+        searchMatchCountEl.textContent = `${currentMatchIndex + 1} of ${searchMatches.length}`;
+        if (scrollToMatch) {
+          scrollElementIntoClearView(searchMatches[currentMatchIndex]);
+        }
+      }
+
+      function runSearch(autoSwitchDoc = true) {
+        const query = searchInputEl.value.trim();
+        clearSearchHighlights();
+        searchMatches = [];
+        currentMatchIndex = -1;
+
+        if (!query) {
+          searchMatchCountEl.textContent = "0 matches";
+          prevMatchBtnEl.disabled = true;
+          nextMatchBtnEl.disabled = true;
+          return;
+        }
+
+        const qLower = query.toLowerCase();
+
+        if (autoSwitchDoc && searchAllDocsToggleEl.checked) {
+          const currDoc = CPD_DOCUMENTS[state.activeDoc];
+          const currHasMatch = currDoc.sections.some(
+            (s) => s.title.toLowerCase().includes(qLower) || s.html.toLowerCase().includes(qLower)
+          );
+          if (!currHasMatch) {
+            const matchDocKey = DOC_ORDER.find((k) => {
+              if (k === state.activeDoc) return false;
+              return CPD_DOCUMENTS[k].sections.some(
+                (s) => s.title.toLowerCase().includes(qLower) || s.html.toLowerCase().includes(qLower)
+              );
+            });
+            if (matchDocKey) {
+              state.activeDoc = matchDocKey;
+              persistState();
+              renderActiveGuideline(false, false);
+              runSearch(false);
+              return;
+            }
+          }
+        }
+
+        docStageEl.querySelectorAll(".section-card").forEach((card) => {
+          if (highlightMatchesInNode(card, qLower)) {
+            card.classList.add("search-hit");
+          }
+        });
+
+        if (searchMatches.length > 0) {
+          prevMatchBtnEl.disabled = false;
+          nextMatchBtnEl.disabled = false;
+          selectSearchMatch(0, false);
+        } else {
+          searchMatchCountEl.textContent = "0 matches";
+          prevMatchBtnEl.disabled = true;
+          nextMatchBtnEl.disabled = true;
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         6. GUIDELINE RENDERING & SWITCHING
+         -------------------------------------------------------------------- */
+      function renderActiveGuideline(scrollTop = false, reRunSearch = true) {
+        const doc = CPD_DOCUMENTS[state.activeDoc] || CPD_DOCUMENTS.directive;
+
+        document.querySelectorAll(".doc-tab").forEach((tab) => {
+          tab.setAttribute("aria-selected", String(tab.dataset.doc === doc.id));
+        });
+
+        const chipsHtml = doc.chips
+          .map((chip, i) => `<span class="meta-chip ${i === 1 ? "accent" : ""}">${escapeHtml(chip)}</span>`)
+          .join("");
+
+        const cardsHtml = doc.sections
+          .map((sec) => {
+            const marked = isBookmarked(doc.id, sec.id);
+            return `
+              <article id="${sec.id}" class="section-card">
+                <div class="section-header">
+                  <h3>${escapeHtml(sec.title)}</h3>
+                  <button
+                    type="button"
+                    class="bookmark-btn ${marked ? "bookmarked" : ""}"
+                    data-doc-id="${doc.id}"
+                    data-sec-id="${sec.id}"
+                    data-sec-title="${escapeHtml(sec.title)}"
+                    aria-pressed="${marked}"
+                  >
+                    <span>${marked ? "★ Bookmarked" : "☆ Bookmark"}</span>
+                  </button>
+                </div>
+                <div class="section-body">${sec.html}</div>
+              </article>
+            `;
+          })
+          .join("");
+
+        docStageEl.style.display = "block";
+        docStageEl.style.opacity = "1";
+        docStageEl.style.visibility = "visible";
+
+        docStageEl.innerHTML = `
+          <div class="doc-hero">
+            <div class="doc-hero-meta">${chipsHtml}</div>
+            <h2>${escapeHtml(doc.title)}</h2>
+            <p><strong>${escapeHtml(doc.subtitle)}</strong></p>
+            <p>${escapeHtml(doc.summary)}</p>
+          </div>
+          ${cardsHtml}
+        `;
+
+        docStageEl.querySelectorAll(".bookmark-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleBookmark(btn.dataset.docId, btn.dataset.secId, btn.dataset.secTitle);
+          });
+        });
+
+        renderToc(doc);
+        hydrateInteractiveElements();
+
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        if (reRunSearch && searchInputEl.value.trim()) {
+          runSearch(false);
+        }
+      }
+
+      function switchGuideline(docId, targetSectionId = null) {
+        if (!CPD_DOCUMENTS[docId]) return;
+        state.activeDoc = docId;
+        state.tocGroupExpanded[docId] = true;
+        if (targetSectionId) {
+          state.activeSectionId = targetSectionId;
+        }
+        persistState();
+        renderActiveGuideline(!targetSectionId, true);
+
+        if (targetSectionId) {
+          const el = document.getElementById(targetSectionId);
+          scrollElementIntoClearView(el);
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         7. EVENT LISTENERS & INITIALIZATION
+         -------------------------------------------------------------------- */
+      document.querySelectorAll(".doc-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          switchGuideline(tab.dataset.doc);
+        });
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.altKey && !e.ctrlKey && !e.metaKey) {
+          if (e.key === "1") {
+            e.preventDefault();
+            switchGuideline("directive");
+          } else if (e.key === "2") {
+            e.preventDefault();
+            switchGuideline("cat2");
+          } else if (e.key === "3") {
+            e.preventDefault();
+            switchGuideline("digital");
+          }
+        }
+      });
+
+      themeToggleBtnEl.addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+
+      toggleTocBtnEl.addEventListener("click", () => {
+        state.tocCollapsed = !state.tocCollapsed;
+        applyTocState();
+        persistState();
+      });
+
+      tocFilterInputEl.addEventListener("input", () => {
+        renderToc(CPD_DOCUMENTS[state.activeDoc] || CPD_DOCUMENTS.directive);
+      });
+
+      searchInputEl.addEventListener("input", () => {
+        runSearch(true);
+      });
+
+      clearSearchBtnEl.addEventListener("click", () => {
+        searchInputEl.value = "";
+        runSearch(false);
+        searchInputEl.focus();
+      });
+
+      prevMatchBtnEl.addEventListener("click", () => {
+        selectSearchMatch(currentMatchIndex - 1, true);
+      });
+
+      nextMatchBtnEl.addEventListener("click", () => {
+        selectSearchMatch(currentMatchIndex + 1, true);
+      });
+
+      searchAllDocsToggleEl.addEventListener("change", () => {
+        if (searchInputEl.value.trim()) {
+          runSearch(true);
+        }
+      });
+
+      openBookmarksBtnEl.addEventListener("click", () => {
+        renderBookmarksModal();
+        bookmarksModalEl.classList.add("open");
+      });
+
+      closeBookmarksBtnEl.addEventListener("click", () => {
+        bookmarksModalEl.classList.remove("open");
+      });
+
+      bookmarksModalEl.addEventListener("click", (e) => {
+        if (e.target === bookmarksModalEl) {
+          bookmarksModalEl.classList.remove("open");
+        }
+      });
+
+      // Immediate startup execution
+      loadSavedState();
+      applyTheme(state.theme);
+      applyTocState();
+      updateBookmarkCount();
+      renderActiveGuideline(false, false);
+    })();
+  </script>
+</body>
+</html>
