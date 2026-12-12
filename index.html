@@ -1,4 +1,4 @@
-Eka kotebe Hospital CPD Guidelines
+CPD Guidelines 
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -7,88 +7,91 @@ Eka kotebe Hospital CPD Guidelines
   <title>Ethiopia MoH CPD Regulatory &amp; Implementation Portal</title>
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & THEME VARIABLES (100% SELF-CONTAINED)
+       1. DESIGN TOKENS & THEME VARIABLES (ZERO EXTERNAL DEPENDENCIES)
        ========================================================================== */
     :root {
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-      /* Ethiopian MoH Regulatory & Clinical Palette */
       --brand-primary: #0f4c81;
       --brand-primary-hover: #0a365c;
-      --brand-primary-soft: rgba(15, 76, 129, 0.10);
-      --brand-accent: #0d9488;
-      --brand-accent-soft: rgba(13, 148, 136, 0.12);
+      --brand-primary-soft: rgba(15, 76, 129, 0.11);
+      --brand-teal: #0d9488;
+      --brand-teal-soft: rgba(13, 148, 136, 0.12);
+      --brand-emerald: #059669;
+      --brand-emerald-soft: rgba(5, 150, 105, 0.12);
       --brand-gold: #b45309;
       --brand-gold-soft: rgba(180, 83, 9, 0.12);
+      --brand-danger: #b91c1c;
+      --brand-danger-soft: rgba(185, 28, 18, 0.11);
 
-      /* Light Mode Surface Tokens */
-      --bg-app: #f3f6fa;
+      --bg-app: #eef3f9;
+      --bg-glass: rgba(255, 255, 255, 0.88);
       --bg-surface: #ffffff;
-      --bg-surface-alt: #f8fafc;
-      --bg-elevated: #ffffff;
-      --bg-table-head: #eef3f8;
+      --bg-surface-alt: #f7fafc;
+      --bg-table-head: #ebf1f7;
       --bg-table-stripe: #f9fbfd;
-      --bg-callout: #f0f7ff;
+      --bg-callout: #eff6ff;
       --bg-callout-border: #0f4c81;
 
-      /* Inward-Curved High-Contrast Search & Form Input Tokens */
       --input-bg: #ffffff;
       --input-text: #0f172a;
       --input-placeholder: #64748b;
       --input-border: #cbd5e1;
-      --input-focus-border: #0f4c81;
-      --input-inner-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08), inset 0 0 0 1px rgba(15, 23, 42, 0.02);
+      --input-focus-border: #0d9488;
+      --input-inner-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.09), inset 0 0 0 1px rgba(15, 23, 42, 0.03);
 
-      /* Text & Border Tokens */
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
-      --border-subtle: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --border-subtle: #dde6f0;
+      --border-strong: #c5d2e0;
 
-      /* Search Highlight & Status Tokens */
       --highlight-bg: #fef08a;
       --highlight-text: #0f172a;
       --highlight-active-bg: #ea580c;
       --highlight-active-text: #ffffff;
 
-      /* Layout & Motion */
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --shadow-sm: 0 2px 5px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --shadow-3d: 0 10px 26px -6px rgba(15, 76, 129, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-pill: 9999px;
+      --header-offset: 16px;
       --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="dark"] {
       --brand-primary: #38bdf8;
       --brand-primary-hover: #7dd3fc;
-      --brand-primary-soft: rgba(56, 189, 248, 0.14);
-      --brand-accent: #2dd4bf;
-      --brand-accent-soft: rgba(45, 212, 191, 0.14);
+      --brand-primary-soft: rgba(56, 189, 248, 0.15);
+      --brand-teal: #2dd4bf;
+      --brand-teal-soft: rgba(45, 212, 191, 0.15);
+      --brand-emerald: #34d399;
+      --brand-emerald-soft: rgba(52, 211, 153, 0.15);
       --brand-gold: #fbbf24;
-      --brand-gold-soft: rgba(251, 191, 36, 0.14);
+      --brand-gold-soft: rgba(251, 191, 36, 0.15);
+      --brand-danger: #f87171;
+      --brand-danger-soft: rgba(248, 113, 113, 0.15);
 
-      --bg-app: #0b1120;
+      --bg-app: #090f1d;
+      --bg-glass: rgba(17, 24, 39, 0.88);
       --bg-surface: #111827;
-      --bg-surface-alt: #162033;
-      --bg-elevated: #1e293b;
-      --bg-table-head: #1a263c;
-      --bg-table-stripe: #131c2e;
-      --bg-callout: rgba(56, 189, 248, 0.08);
+      --bg-surface-alt: #162135;
+      --bg-table-head: #1b2840;
+      --bg-table-stripe: #131d30;
+      --bg-callout: rgba(56, 189, 248, 0.09);
       --bg-callout-border: #38bdf8;
 
-      --input-bg: #0f172a;
-      --input-text: #f8fafc;
-      --input-placeholder: #94a3b8;
-      --input-border: #334155;
-      --input-focus-border: #38bdf8;
-      --input-inner-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      --input-bg: #ffffff;
+      --input-text: #0f172a;
+      --input-placeholder: #64748b;
+      --input-border: #475569;
+      --input-focus-border: #2dd4bf;
+      --input-inner-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.18), inset 0 0 0 1px rgba(15, 23, 42, 0.06);
 
       --text-primary: #f1f5f9;
       --text-secondary: #cbd5e1;
@@ -96,18 +99,18 @@ Eka kotebe Hospital CPD Guidelines
       --border-subtle: #1e293b;
       --border-strong: #334155;
 
-      --highlight-bg: rgba(250, 204, 21, 0.28);
-      --highlight-text: #fef08a;
+      --highlight-bg: #fde047;
+      --highlight-text: #0f172a;
       --highlight-active-bg: #ea580c;
       --highlight-active-text: #ffffff;
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.65);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.5);
+      --shadow-3d: 0 12px 28px -6px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
     /* ==========================================================================
-       2. BASE RESET & NON-OVERLAPPING DOCUMENT FLOW
+       2. RESET & COMPACT STICKY NON-OVERLAPPING TOP HEADER BAR
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -123,7 +126,7 @@ Eka kotebe Hospital CPD Guidelines
       margin: 0;
       padding: 0;
       font-family: var(--font-sans);
-      background-color: var(--bg-app);
+      background: radial-gradient(circle at top right, var(--brand-teal-soft), transparent 45%), var(--bg-app);
       color: var(--text-primary);
       line-height: 1.65;
       min-height: 100vh;
@@ -133,83 +136,174 @@ Eka kotebe Hospital CPD Guidelines
       transition: background-color var(--transition-smooth), color var(--transition-smooth);
     }
 
-    /* Normal-flow header: never overlaps or clips document text */
     .top-header {
       position: relative;
+      z-index: 40;
       width: 100%;
-      background-color: var(--bg-surface);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-sm);
-      z-index: 5;
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition-smooth), opacity var(--transition-smooth);
+    }
+
+    body.full-reading .top-header {
+      display: none !important;
     }
 
     .header-inner {
-      max-width: 1440px;
+      max-width: 1520px;
       margin: 0 auto;
-      padding: 14px 18px 16px;
+      padding: 10px 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
     }
 
-    .brand-row {
+    .header-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand-identity {
+    .header-left-cluster {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .sidebar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--brand-primary);
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-teal));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 76, 129, 0.25);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .sidebar-toggle-btn {
+      color: #090f1d;
+    }
+
+    .sidebar-toggle-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(13, 148, 136, 0.32);
+    }
+
+    .brand-compact {
+      display: flex;
+      align-items: center;
+      gap: 9px;
       min-width: 0;
     }
 
     .emblem-svg {
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       flex-shrink: 0;
       border-radius: 50%;
       box-shadow: var(--shadow-sm);
     }
 
-    .brand-titles h1 {
+    .brand-compact h1 {
       margin: 0;
-      font-size: clamp(1.05rem, 2vw, 1.32rem);
-      font-weight: 700;
+      font-size: clamp(0.95rem, 1.7vw, 1.16rem);
+      font-weight: 800;
       letter-spacing: -0.015em;
       color: var(--text-primary);
-      line-height: 1.25;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .brand-titles p {
-      margin: 2px 0 0;
-      font-size: 0.8rem;
+    .brand-compact span {
+      display: block;
+      font-size: 0.72rem;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .header-actions {
+    .guideline-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .doc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-pill:hover {
+      border-color: var(--brand-teal);
+      color: var(--brand-primary);
+      transform: translateY(-1px);
+    }
+
+    .doc-pill[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--brand-primary-soft), var(--brand-teal-soft));
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      box-shadow: 0 0 0 1px var(--brand-primary);
+    }
+
+    .pill-kbd {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
     }
 
     .action-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      min-height: 38px;
+      gap: 5px;
+      padding: 6px 11px;
+      min-height: 36px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
-      background-color: var(--bg-surface-alt);
+      background-color: var(--bg-surface);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition-fast);
@@ -217,123 +311,13 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     .action-btn:hover {
-      border-color: var(--brand-primary);
-      background-color: var(--brand-primary-soft);
+      border-color: var(--brand-teal);
+      background-color: var(--brand-teal-soft);
       color: var(--brand-primary);
     }
 
-    .action-btn[aria-expanded="true"] {
-      border-color: var(--brand-primary);
-      background-color: var(--brand-primary-soft);
-      color: var(--brand-primary);
-    }
-
-    /* Prominent 3-Guideline Switcher */
-    .doc-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .doc-tab {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 11px 14px;
-      min-height: 60px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-subtle);
-      background-color: var(--bg-surface-alt);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
-      overflow: hidden;
-    }
-
-    .doc-tab:hover {
-      border-color: var(--brand-primary);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .doc-tab[aria-selected="true"] {
-      background-color: var(--brand-primary-soft);
-      border-color: var(--brand-primary);
-      color: var(--text-primary);
-      box-shadow: 0 0 0 1px var(--brand-primary), var(--shadow-sm);
-    }
-
-    .doc-tab-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .doc-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background-color: var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .doc-tab[aria-selected="true"] .doc-badge {
-      background-color: var(--brand-primary);
-      color: #ffffff;
-    }
-
-    html[data-theme="dark"] .doc-tab[aria-selected="true"] .doc-badge {
-      color: #0b1120;
-    }
-
-    .doc-kbd {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 1px 6px;
-      border-radius: 5px;
-    }
-
-    .doc-tab-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .doc-tab-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .doc-active-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--transition-smooth);
-    }
-
-    .doc-tab[aria-selected="true"] .doc-active-bar {
-      transform: scaleX(1);
-    }
-
-    /* Inward-Curved High-Contrast Search Control Bar */
-    .search-bar-row {
+    /* Search Row with Inward-Curved White Input */
+    .header-search-row {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -342,14 +326,14 @@ Eka kotebe Hospital CPD Guidelines
 
     .inward-search-wrap {
       position: relative;
-      flex: 1 1 320px;
+      flex: 1 1 300px;
       display: flex;
       align-items: center;
     }
 
     .search-icon {
       position: absolute;
-      left: 16px;
+      left: 14px;
       color: var(--input-placeholder);
       pointer-events: none;
       display: flex;
@@ -357,17 +341,17 @@ Eka kotebe Hospital CPD Guidelines
 
     .inward-input {
       width: 100%;
-      height: 44px;
-      padding: 10px 84px 10px 42px;
+      height: 38px;
+      padding: 7px 76px 7px 38px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       color: var(--input-text);
       background-color: var(--input-bg);
       border: 1.5px solid var(--input-border);
-      border-radius: 22px;
+      border-radius: 20px;
       box-shadow: var(--input-inner-shadow);
       outline: none;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
     .inward-input::placeholder {
@@ -376,54 +360,53 @@ Eka kotebe Hospital CPD Guidelines
 
     .inward-input:focus {
       border-color: var(--input-focus-border);
-      box-shadow: var(--input-inner-shadow), 0 0 0 3px var(--brand-primary-soft);
+      box-shadow: var(--input-inner-shadow), 0 0 0 3px var(--brand-teal-soft);
     }
 
     .search-clear-btn {
       position: absolute;
-      right: 10px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
+      right: 8px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
       font-weight: 700;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface-alt);
-      color: var(--text-secondary);
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
       cursor: pointer;
     }
 
     .search-clear-btn:hover {
-      border-color: var(--brand-primary);
-      color: var(--brand-primary);
+      border-color: var(--brand-teal);
+      color: #0f4c81;
     }
 
     .search-meta {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
-      background: var(--bg-surface-alt);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-pill);
-      padding: 4px 12px;
-      min-height: 40px;
+      padding: 3px 11px;
+      min-height: 36px;
       flex-wrap: wrap;
     }
 
     .search-nav-btn {
-      width: 28px;
-      height: 28px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
+      background: var(--bg-surface-alt);
       color: var(--text-primary);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition-fast);
     }
 
     .search-nav-btn:hover:not(:disabled) {
@@ -438,186 +421,238 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     /* ==========================================================================
-       3. WORKSPACE GRID: RELIABLE TOC DROPDOWN PANEL + FULL CONTENT STAGE
+       3. DESKTOP PUSH-REFLOW & MOBILE DRAWER SIDEBAR ARCHITECTURE
        ========================================================================== */
-    .workspace {
+    .app-shell {
       flex: 1 0 auto;
       width: 100%;
-      max-width: 1440px;
+      max-width: 1520px;
       margin: 0 auto;
-      padding: 20px 18px 56px;
+      padding: 18px 16px 120px;
       display: grid;
-      grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 20px;
       align-items: start;
+      transition: grid-template-columns var(--transition-smooth), gap var(--transition-smooth), max-width var(--transition-smooth);
     }
 
-    .workspace.toc-collapsed {
-      grid-template-columns: minmax(0, 1fr);
+    .app-shell.sidebar-collapsed {
+      grid-template-columns: 0px minmax(0, 1fr);
+      gap: 0px;
     }
 
-    .toc-panel {
-      background-color: var(--bg-surface);
+    body.full-reading .app-shell {
+      max-width: 100%;
+      grid-template-columns: 0px minmax(0, 1fr) !important;
+      gap: 0px !important;
+      padding: 16px clamp(14px, 3vw, 44px) 128px;
+    }
+
+    body.full-reading .left-sidebar,
+    body.full-reading .sidebar-backdrop {
+      display: none !important;
+    }
+
+    .left-sidebar {
+      position: sticky;
+      top: 14px;
+      max-height: calc(100vh - 28px);
+      width: 320px;
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-3d);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-width: 0;
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth), width var(--transition-smooth);
+      z-index: 30;
     }
 
-    .workspace.toc-collapsed .toc-panel {
-      display: none;
+    .app-shell.sidebar-collapsed .left-sidebar {
+      width: 0;
+      opacity: 0;
+      pointer-events: none;
+      border: none;
+      box-shadow: none;
+      transform: translateX(-16px);
     }
 
-    .toc-header {
-      padding: 14px 14px 12px;
+    .sidebar-hub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 10px 10px 8px;
+      background: var(--bg-surface-alt);
       border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .hub-tab-btn {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .toc-title-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: center;
     }
 
-    .toc-title-row h2 {
-      margin: 0;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .hub-tab-btn:hover {
+      background: var(--bg-surface);
       color: var(--text-primary);
     }
 
-    .toc-progress-box {
+    .hub-tab-btn.active {
+      background: var(--bg-surface);
+      border-color: var(--brand-teal);
+      color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hub-tab-icon {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .sidebar-pane {
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 12px;
+      gap: 10px;
+      flex: 1 1 auto;
+    }
+
+    .sidebar-pane.active {
+      display: flex;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    /* Sidebar TOC Elements */
+    .toc-progress-card {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
 
-    .toc-progress-label {
+    .toc-progress-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
     .progress-track {
       width: 100%;
       height: 6px;
       border-radius: var(--radius-pill);
-      background-color: var(--border-subtle);
+      background: var(--border-subtle);
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--brand-accent), var(--brand-primary));
+      background: linear-gradient(90deg, var(--brand-emerald), var(--brand-primary));
       border-radius: var(--radius-pill);
       transition: width var(--transition-smooth);
     }
 
-    .toc-filter-input {
+    .sidebar-filter-input {
       width: 100%;
       height: 36px;
       padding: 6px 12px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--input-text);
       background-color: var(--input-bg);
-      border: 1px solid var(--input-border);
+      border: 1.5px solid var(--input-border);
       border-radius: 18px;
       box-shadow: var(--input-inner-shadow);
       outline: none;
     }
 
-    .toc-filter-input:focus {
+    .sidebar-filter-input:focus {
       border-color: var(--input-focus-border);
     }
 
-    .toc-doc-group {
-      border-bottom: 1px solid var(--border-subtle);
+    .toc-group {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
     }
 
-    .toc-doc-group:last-child {
-      border-bottom: none;
-    }
-
-    .toc-doc-trigger {
+    .toc-group-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: 6px;
+      padding: 9px 11px;
       border: none;
-      background-color: var(--bg-surface-alt);
+      background: var(--bg-surface-alt);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
-      transition: background-color var(--transition-fast), color var(--transition-fast);
     }
 
-    .toc-doc-trigger:hover {
-      background-color: var(--brand-primary-soft);
+    .toc-group-btn.current-doc {
+      background: var(--brand-primary-soft);
       color: var(--brand-primary);
     }
 
-    .toc-doc-trigger.is-current-doc {
-      background-color: var(--brand-primary-soft);
-      color: var(--brand-primary);
+    .toc-group-btn[aria-expanded="false"] .chev {
+      transform: rotate(-90deg);
     }
 
-    .toc-chevron {
-      font-size: 0.78rem;
+    .chev {
       transition: transform var(--transition-fast);
       flex-shrink: 0;
     }
 
-    .toc-doc-trigger[aria-expanded="false"] .toc-chevron {
-      transform: rotate(-90deg);
-    }
-
-    .toc-group-items {
-      padding: 6px 8px 10px;
+    .toc-items-wrap {
+      padding: 5px;
       display: flex;
       flex-direction: column;
       gap: 2px;
-      background-color: var(--bg-surface);
+      background: var(--bg-surface);
     }
 
-    .toc-group-items.collapsed {
+    .toc-items-wrap.collapsed {
       display: none;
-    }
-
-    .toc-list {
-      max-height: 560px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
     }
 
     .toc-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
+      gap: 6px;
+      padding: 7px 9px;
       border-radius: var(--radius-sm);
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       line-height: 1.35;
       border-left: 3px solid transparent;
       transition: all var(--transition-fast);
@@ -625,105 +660,163 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     .toc-link:hover {
-      background-color: var(--bg-surface-alt);
+      background: var(--bg-surface-alt);
       color: var(--text-primary);
     }
 
     .toc-link.active {
-      background-color: var(--brand-primary-soft);
+      background: var(--brand-teal-soft);
       color: var(--brand-primary);
       font-weight: 700;
-      border-left-color: var(--brand-primary);
+      border-left-color: var(--brand-teal);
     }
 
     .toc-link.read-section::after {
       content: "✓";
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--brand-accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--brand-emerald);
       flex-shrink: 0;
     }
 
-    .toc-empty-msg {
-      padding: 14px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      text-align: center;
+    /* Sidebar Annexes, CEU Tracker & Bookmarks Cards */
+    .side-card {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    /* Active Guideline Container: Always visible in normal flow */
-    .doc-stage {
+    .side-card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .side-card-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .side-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .side-metric {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 8px;
+    }
+
+    .side-metric strong {
       display: block;
-      opacity: 1;
-      visibility: visible;
+      font-size: 0.92rem;
+      color: var(--brand-primary);
+    }
+
+    .side-metric span {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .side-field {
+      width: 100%;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--input-text);
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--input-inner-shadow);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       4. MAIN READING STAGE, 3D GLASS CARDS & TABLES
+       ========================================================================== */
+    .doc-stage {
       min-width: 0;
+      display: block;
     }
 
     .doc-hero {
       background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
       border: 1px solid var(--border-subtle);
-      border-left: 5px solid var(--brand-primary);
+      border-left: 5px solid var(--brand-teal);
       border-radius: var(--radius-lg);
       padding: 20px 22px;
       margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-3d);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .doc-hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
     .meta-chip {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
       background-color: var(--brand-primary-soft);
       color: var(--brand-primary);
     }
 
-    .meta-chip.accent {
-      background-color: var(--brand-accent-soft);
-      color: var(--brand-accent);
+    .meta-chip.teal {
+      background-color: var(--brand-teal-soft);
+      color: var(--brand-teal);
+    }
+
+    .meta-chip.emerald {
+      background-color: var(--brand-emerald-soft);
+      color: var(--brand-emerald);
     }
 
     .doc-hero h2 {
       margin: 0;
-      font-size: clamp(1.25rem, 2.4vw, 1.68rem);
+      font-size: clamp(1.24rem, 2.3vw, 1.62rem);
       line-height: 1.25;
       color: var(--text-primary);
-      overflow-wrap: anywhere;
     }
 
     .doc-hero p {
       margin: 0;
       color: var(--text-secondary);
-      font-size: 0.94rem;
-      overflow-wrap: anywhere;
+      font-size: 0.92rem;
     }
 
-    /* Section Cards with generous scroll-margin-top */
     .section-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 20px 22px;
       margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-      scroll-margin-top: 28px;
+      box-shadow: var(--shadow-3d);
+      scroll-margin-top: 18px;
       min-width: 0;
+      max-height: none;
+      overflow: visible;
       overflow-wrap: anywhere;
     }
 
     .section-card.search-hit {
-      border-color: var(--brand-accent);
-      box-shadow: 0 0 0 1px var(--brand-accent-soft), var(--shadow-sm);
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 1.5px var(--brand-teal-soft), var(--shadow-3d);
     }
 
     .section-header {
@@ -738,11 +831,10 @@ Eka kotebe Hospital CPD Guidelines
 
     .section-header h3 {
       margin: 0;
-      font-size: 1.18rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
       color: var(--text-primary);
       line-height: 1.35;
-      overflow-wrap: anywhere;
     }
 
     .bookmark-btn {
@@ -750,14 +842,14 @@ Eka kotebe Hospital CPD Guidelines
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 11px;
-      min-height: 34px;
+      padding: 5px 11px;
+      min-height: 32px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface-alt);
       color: var(--text-secondary);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all var(--transition-fast);
     }
@@ -770,22 +862,23 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     .sub-block {
-      margin-top: 16px;
+      margin-top: 15px;
       padding-top: 12px;
       border-top: 1px dashed var(--border-subtle);
-      scroll-margin-top: 28px;
+      scroll-margin-top: 18px;
+      overflow: visible;
     }
 
     .sub-block h4 {
       margin: 0 0 8px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--brand-primary);
     }
 
     .sub-block h5 {
       margin: 12px 0 6px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -793,7 +886,7 @@ Eka kotebe Hospital CPD Guidelines
     p {
       margin: 0 0 10px;
       color: var(--text-secondary);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
     p:last-child {
@@ -804,15 +897,11 @@ Eka kotebe Hospital CPD Guidelines
       margin: 6px 0 12px;
       padding-left: 22px;
       color: var(--text-secondary);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     li {
       margin-bottom: 5px;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
     }
 
     .callout {
@@ -821,7 +910,7 @@ Eka kotebe Hospital CPD Guidelines
       border-radius: var(--radius-md);
       background-color: var(--bg-callout);
       border-left: 4px solid var(--bg-callout-border);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--text-secondary);
     }
 
@@ -831,32 +920,31 @@ Eka kotebe Hospital CPD Guidelines
 
     .stat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin: 12px 0 16px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 11px;
+      margin: 12px 0 15px;
     }
 
     .stat-card {
       background: var(--bg-surface-alt);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 11px 13px;
     }
 
     .stat-value {
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      color: var(--brand-primary);
+      color: var(--brand-teal);
       line-height: 1.2;
     }
 
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* Responsive Tables */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -869,8 +957,8 @@ Eka kotebe Hospital CPD Guidelines
     table.cpd-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 600px;
-      font-size: 0.86rem;
+      min-width: 580px;
+      font-size: 0.85rem;
     }
 
     table.cpd-table thead th {
@@ -878,7 +966,7 @@ Eka kotebe Hospital CPD Guidelines
       color: var(--text-primary);
       font-weight: 700;
       text-align: left;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-bottom: 1.5px solid var(--border-strong);
       vertical-align: top;
     }
@@ -888,7 +976,7 @@ Eka kotebe Hospital CPD Guidelines
       border-bottom: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       vertical-align: top;
-      line-height: 1.48;
+      line-height: 1.46;
     }
 
     table.cpd-table tbody tr:nth-child(even) td {
@@ -899,10 +987,12 @@ Eka kotebe Hospital CPD Guidelines
       border-bottom: none;
     }
 
-    /* Interactive Checklist & Form Controls */
+    /* ==========================================================================
+       5. INTERACTIVE FORMS, CHECKLISTS & COPYABLE TEMPLATES
+       ========================================================================== */
     .interactive-box {
-      margin: 14px 0;
-      padding: 16px;
+      margin: 12px 0;
+      padding: 15px;
       border-radius: var(--radius-md);
       background: var(--bg-surface-alt);
       border: 1px solid var(--border-strong);
@@ -915,21 +1005,21 @@ Eka kotebe Hospital CPD Guidelines
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 12px;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .interactive-status {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--brand-accent);
+      color: var(--brand-emerald);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 11px;
+      margin-bottom: 12px;
     }
 
     .field-group {
@@ -939,17 +1029,18 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     .field-group label {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .inward-field,
+    .inward-select,
     .inward-textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 11px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--input-text);
       background-color: var(--input-bg);
       border: 1.5px solid var(--input-border);
@@ -959,24 +1050,25 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     .inward-field:focus,
+    .inward-select:focus,
     .inward-textarea:focus {
       border-color: var(--input-focus-border);
-      box-shadow: var(--input-inner-shadow), 0 0 0 3px var(--brand-primary-soft);
+      box-shadow: var(--input-inner-shadow), 0 0 0 3px var(--brand-teal-soft);
     }
 
     .inward-textarea {
-      min-height: 76px;
+      min-height: 66px;
       resize: vertical;
     }
 
     .check-row-item {
       display: grid;
-      grid-template-columns: 32px minmax(0, 1fr) auto;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
       gap: 10px;
       align-items: start;
-      padding: 9px 10px;
+      padding: 9px 6px;
       border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .check-row-item:last-child {
@@ -984,11 +1076,18 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     .check-row-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       margin-top: 2px;
-      accent-color: var(--brand-primary);
+      accent-color: var(--brand-teal);
       cursor: pointer;
+    }
+
+    .item-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
     }
 
     .status-pill-group {
@@ -998,8 +1097,8 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     .choice-btn {
-      padding: 4px 9px;
-      font-size: 0.74rem;
+      padding: 4px 8px;
+      font-size: 0.73rem;
       font-weight: 700;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
@@ -1015,16 +1114,45 @@ Eka kotebe Hospital CPD Guidelines
     }
 
     html[data-theme="dark"] .choice-btn.selected {
-      color: #0b1120;
+      color: #090f1d;
     }
 
-    /* Highlight Marks */
+    .remark-input {
+      width: 210px;
+      max-width: 100%;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      color: var(--input-text);
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+    }
+
+    .template-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .template-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
     mark.cpd-mark {
       background-color: var(--highlight-bg);
       color: var(--highlight-text);
       padding: 1px 2px;
       border-radius: 3px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     mark.cpd-mark.current-match {
@@ -1033,147 +1161,432 @@ Eka kotebe Hospital CPD Guidelines
       outline: 2px solid var(--highlight-active-bg);
     }
 
-    /* ==========================================================================
-       4. BOOKMARKS MODAL & FOOTER ATTRIBUTION
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 640px;
-      max-height: 82vh;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .modal-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .modal-head h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bookmark-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-alt);
-    }
-
-    .bookmark-jump {
-      border: none;
-      background: none;
-      color: var(--brand-primary);
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-
     .site-footer {
       background-color: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
-      padding: 18px 18px;
+      padding: 16px;
       margin-top: auto;
     }
 
     .footer-inner {
-      max-width: 1440px;
+      max-width: 1520px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.84rem;
+      gap: 10px;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
     .attribution-note {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-primary);
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
-      .workspace,
-      .workspace.toc-collapsed {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-      }
+    /* ==========================================================================
+       2. RESET & COMPACT NON-OVERLAPPING TOP MENU HEADER BAR
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-      .toc-list {
-        max-height: 360px;
-      }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at top right, var(--brand-teal-soft), transparent 45%), var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth);
+    }
+
+    .top-header {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.full-reading .top-header {
+      display: none !important;
+    }
+
+    .fullscreen-exit-dock {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--brand-teal);
+      box-shadow: var(--shadow-3d);
+    }
+
+    body.full-reading .fullscreen-exit-dock {
+      display: inline-flex;
+    }
+
+    .header-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-height: 38px;
+    }
+
+    .brand-compact {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .emblem-svg {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-compact h1 {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-compact span {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-quick-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .sidebar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      min-height: 34px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--brand-primary);
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-teal));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 76, 129, 0.22);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .sidebar-toggle-btn {
+      color: #090f1d;
+    }
+
+    .sidebar-toggle-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.28);
+    }
+
+    .header-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 7px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .guideline-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .doc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      min-height: 33px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .doc-pill:hover {
+      border-color: var(--brand-teal);
+      color: var(--brand-primary);
+    }
+
+    .doc-pill[aria-selected="true"] {
+      background: linear-gradient(135deg, var(--brand-primary-soft), var(--brand-teal-soft));
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      box-shadow: 0 0 0 1px var(--brand-primary);
+    }
+
+    .pill-kbd {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 10px;
+      min-height: 34px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      border-color: var(--brand-teal);
+      background-color: var(--brand-teal-soft);
+      color: var(--brand-primary);
+    }
+
+    /* Compact Search Cluster inside Row 2 */
+    .header-search-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 360px;
+      max-width: 620px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .inward-search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--input-placeholder);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .inward-input {
+      width: 100%;
+      height: 34px;
+      padding: 5px 62px 5px 32px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--input-text);
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 17px;
+      box-shadow: var(--input-inner-shadow);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .inward-input::placeholder {
+      color: var(--input-placeholder);
+    }
+
+    .inward-input:focus {
+      border-color: var(--input-focus-border);
+      box-shadow: var(--input-inner-shadow), 0 0 0 3px var(--brand-teal-soft);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      padding: 2px 8px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .search-clear-btn:hover {
+      border-color: var(--brand-teal);
+      color: #0f4c81;
+    }
+
+    .search-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      min-height: 34px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .search-nav-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-nav-btn:hover:not(:disabled) {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .search-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     @media (max-width: 768px) {
-      .doc-switcher {
-        grid-template-columns: minmax(0, 1fr);
+      .header-inner {
+        padding: 8px 12px;
       }
 
-      .section-card,
-      .doc-hero {
-        padding: 15px 14px;
+      .brand-compact span,
+      .pill-kbd {
+        display: none;
       }
 
-      .check-row-item {
-        grid-template-columns: 28px minmax(0, 1fr);
+      .header-search-cluster {
+        max-width: 100%;
+        flex-basis: 100%;
       }
+    }
+    .section-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-3d);
+      scroll-margin-top: 24px;
+      min-width: 0;
+      max-height: none;
+      overflow: visible;
+      overflow-wrap: anywhere;
+    }
+    .sub-block {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-subtle);
+      scroll-margin-top: 24px;
+      overflow: visible;
+    }
 
-      .status-pill-group {
+      .item-controls {
         grid-column: 2 / -1;
+        align-items: flex-start;
       }
     }
 
     @media print {
       .top-header,
-      .toc-panel,
+      .left-sidebar,
+      .sidebar-backdrop,
       .bookmark-btn,
       .interactive-toolbar,
       .site-footer {
         display: none !important;
       }
 
-      .workspace {
-        display: block;
+      .app-shell {
+        display: block !important;
         padding: 0;
       }
 
@@ -1187,183 +1600,208 @@ Eka kotebe Hospital CPD Guidelines
 </head>
 <body>
   <!-- ========================================================================
-       HEADER, GUIDELINE SWITCHER & SEARCH BAR (NORMAL DOCUMENT FLOW)
+       COMPACT TWO-TIER NON-OVERLAPPING TOP MENU HEADER BAR
        ======================================================================== -->
-  <header class="top-header" role="banner">
+  <header id="topHeader" class="top-header" role="banner">
     <div class="header-inner">
-      <div class="brand-row">
-        <div class="brand-identity">
-          <svg class="emblem-svg" viewBox="0 0 64 64" role="img" aria-label="Ethiopian CPD Regulatory Emblem">
+      <!-- Row 1: Brand Identity & Quick Controls -->
+      <div class="header-top-row">
+        <div class="brand-compact">
+          <svg class="emblem-svg" viewBox="0 0 64 64" role="img" aria-label="Ethiopia MoH CPD Emblem">
             <circle cx="32" cy="32" r="30" fill="#0f4c81" />
-            <circle cx="32" cy="32" r="26" fill="none" stroke="#eab308" stroke-width="2" stroke-dasharray="4 3" />
+            <circle cx="32" cy="32" r="25" fill="none" stroke="#14b8a6" stroke-width="2.2" />
             <polygon points="32,12 37.5,25.5 52,26.5 40.8,35.8 44.3,50 32,42.2 19.7,50 23.2,35.8 12,26.5 26.5,25.5" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linejoin="round" />
-            <circle cx="32" cy="32" r="5" fill="#14b8a6" />
+            <circle cx="32" cy="32" r="4.5" fill="#10b981" />
           </svg>
-          <div class="brand-titles">
-            <h1>Ethiopia MoH CPD Regulatory &amp; Implementation Portal</h1>
-            <p>Federal Ministry of Health — CPD Directive (Nov 2018), Category II CPD Guide (Mar/Jun 2025) &amp; Digital Learning Guide (Mar/Jun 2025)</p>
+          <div>
+            <h1>Ethiopian MoH CPD Guidelines Portal</h1>
+            <span>Directive (2018) • Category II Guide (2025) • Digital Learning Guide (2025)</span>
           </div>
         </div>
 
-        <div class="header-actions">
-          <button type="button" id="toggleTocBtn" class="action-btn" aria-expanded="true" aria-controls="tocPanel">
-            <span id="tocToggleIcon">▾</span>
-            <span>Table of Contents</span>
+        <div class="header-quick-controls">
+          <button
+            type="button"
+            id="sidebarToggleBtn"
+            class="sidebar-toggle-btn"
+            aria-expanded="true"
+            aria-controls="leftSidebar"
+            title="Toggle Left Navigation Sidebar (Alt+S)"
+          >
+            <span id="sidebarToggleIcon">☰</span>
+            <span>Menu / TOC</span>
+            <span class="pill-kbd" style="background:rgba(255,255,255,0.2);color:inherit;border-color:transparent;">Alt+S</span>
           </button>
-          <button type="button" id="openBookmarksBtn" class="action-btn">
-            <span>★ Bookmarks (<span id="bookmarkCount">0</span>)</span>
-          </button>
+
           <button type="button" id="themeToggleBtn" class="action-btn" aria-label="Toggle Light or Dark Theme">
             <span id="themeIcon">🌙</span>
             <span id="themeLabel">Dark</span>
           </button>
+
+          <button type="button" class="action-btn" onclick="window.print()" title="Print Current Guideline">
+            <span>🖨️</span>
+            <span>Print</span>
+          </button>
         </div>
       </div>
 
-      <!-- Three Guideline Switcher Buttons -->
-      <nav class="doc-switcher" role="tablist" aria-label="CPD Guidelines Switcher">
-        <button type="button" id="tab-directive" class="doc-tab" role="tab" aria-selected="true" aria-controls="docStage" data-doc="directive">
-          <div class="doc-tab-top">
-            <span class="doc-badge">Guideline 1 • Nov 2018</span>
-            <span class="doc-kbd">Alt+1</span>
+      <!-- Row 2: Guideline Switcher Tabs & Real-Time Search Bar -->
+      <div class="header-bottom-row">
+        <nav class="guideline-pills" role="tablist" aria-label="CPD Guidelines Switcher">
+          <button type="button" id="tab-directive" class="doc-pill" role="tab" aria-selected="true" data-doc="directive">
+            <span>1. CPD Directive (2018)</span>
+            <span class="pill-kbd">Alt+1</span>
+          </button>
+          <button type="button" id="tab-cat2" class="doc-pill" role="tab" aria-selected="false" data-doc="cat2">
+            <span>2. Category II Guide (2025)</span>
+            <span class="pill-kbd">Alt+2</span>
+          </button>
+          <button type="button" id="tab-digital" class="doc-pill" role="tab" aria-selected="false" data-doc="digital">
+            <span>3. Digital Learning Guide (2025)</span>
+            <span class="pill-kbd">Alt+3</span>
+          </button>
+        </nav>
+
+        <div class="header-search-cluster">
+          <div class="inward-search-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="globalSearchInput"
+              class="inward-input"
+              placeholder="Search articles, CEUs, LMS, annexes..."
+              aria-label="Search across CPD guidelines"
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">Clear</button>
           </div>
-          <div class="doc-tab-title">Directive on CPD for Health Professionals</div>
-          <div class="doc-tab-sub">Preamble • Parts I–IV (Articles 1–21) • Dr. Amir Aman</div>
-          <span class="doc-active-bar"></span>
-        </button>
 
-        <button type="button" id="tab-cat2" class="doc-tab" role="tab" aria-selected="false" aria-controls="docStage" data-doc="cat2">
-          <div class="doc-tab-top">
-            <span class="doc-badge">Guideline 2 • Mar/Jun 2025</span>
-            <span class="doc-kbd">Alt+2</span>
+          <div class="search-meta" aria-live="polite">
+            <span id="searchMatchCount">0 matches</span>
+            <button type="button" id="prevMatchBtn" class="search-nav-btn" title="Previous match (Shift+Enter)" aria-label="Previous search match" disabled>↑</button>
+            <button type="button" id="nextMatchBtn" class="search-nav-btn" title="Next match (Enter)" aria-label="Next search match" disabled>↓</button>
+            <label style="display:inline-flex;align-items:center;gap:4px;margin-left:2px;cursor:pointer;font-size:0.72rem;font-weight:600;">
+              <input type="checkbox" id="searchAllDocsToggle" checked />
+              <span>All 3</span>
+            </label>
           </div>
-          <div class="doc-tab-title">Category II CPD Implementation Guide</div>
-          <div class="doc-tab-sub">Sections 1–5 • Activities 2.1–2.10 • Annexes A–L &amp; Definitions</div>
-          <span class="doc-active-bar"></span>
-        </button>
-
-        <button type="button" id="tab-digital" class="doc-tab" role="tab" aria-selected="false" aria-controls="docStage" data-doc="digital">
-          <div class="doc-tab-top">
-            <span class="doc-badge">Guideline 3 • Mar/Jun 2025</span>
-            <span class="doc-kbd">Alt+3</span>
-          </div>
-          <div class="doc-tab-title">Digital Learning Guide for CPD Program</div>
-          <div class="doc-tab-sub">Sections 1–8 • LMS, iHRIS &amp; AI • Appendices A–H (55-Item Checklist)</div>
-          <span class="doc-active-bar"></span>
-        </button>
-      </nav>
-
-      <!-- Live Search Control Bar -->
-      <div class="search-bar-row">
-        <div class="inward-search-wrap">
-          <span class="search-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
-          <input
-            type="search"
-            id="globalSearchInput"
-            class="inward-input"
-            placeholder="Search articles, CEU rules, workshops, grand rounds, LMS, iHRIS, annexes, or keywords..."
-            aria-label="Search across CPD guidelines"
-            autocomplete="off"
-          />
-          <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">Clear</button>
-        </div>
-
-        <div class="search-meta" aria-live="polite">
-          <span id="searchMatchCount">0 matches</span>
-          <button type="button" id="prevMatchBtn" class="search-nav-btn" title="Previous match" aria-label="Previous search match" disabled>↑</button>
-          <button type="button" id="nextMatchBtn" class="search-nav-btn" title="Next match" aria-label="Next search match" disabled>↓</button>
-          <label style="display:inline-flex;align-items:center;gap:5px;margin-left:4px;cursor:pointer;font-size:0.78rem;font-weight:600;">
-            <input type="checkbox" id="searchAllDocsToggle" checked />
-            <span>Search all 3 guidelines</span>
-          </label>
         </div>
       </div>
     </div>
   </header>
 
   <!-- ========================================================================
-       MAIN WORKSPACE: TABLE OF CONTENTS DROPDOWN PANEL + FULL CONTENT STAGE
+       APP SHELL: TOGGLEABLE LEFT SIDEBAR HUB + MAIN READING STAGE
        ======================================================================== -->
-  <main class="workspace" id="workspace" role="main">
-    <aside id="tocPanel" class="toc-panel" aria-label="Table of Contents">
-      <div class="toc-header">
-        <div class="toc-title-row">
-          <h2>Table of Contents</h2>
-        </div>
-        <div class="toc-progress-box">
-          <div class="toc-progress-label">
-            <span id="tocDocLabel">Guideline 1 • Nov 2018</span>
-            <span id="tocProgressText">0% (0/0)</span>
+  <div id="appShell" class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="leftSidebar" class="left-sidebar" aria-label="Left Navigation Sidebar Hub">
+      <div class="sidebar-hub-tabs" role="tablist" aria-label="Sidebar Tools">
+        <button type="button" class="hub-tab-btn active" role="tab" aria-selected="true" data-hub="toc">
+          <span class="hub-tab-icon">📑</span>
+          <span>Contents</span>
+        </button>
+        <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub="annexes">
+          <span class="hub-tab-icon">📋</span>
+          <span>Annexes</span>
+        </button>
+        <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub="ceu">
+          <span class="hub-tab-icon">🧮</span>
+          <span>CEU Calc</span>
+        </button>
+        <button type="button" class="hub-tab-btn" role="tab" aria-selected="false" data-hub="bookmarks">
+          <span class="hub-tab-icon">★</span>
+          <span>Saved (<span id="sidebarBookmarkCount">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- Pane A: Table of Contents -->
+      <div id="pane-toc" class="sidebar-pane active">
+        <div class="toc-progress-card">
+          <div class="toc-progress-row">
+            <span id="tocActiveDocBadge">Guideline 1 • Nov 2018</span>
+            <span id="tocProgressText">0% read</span>
           </div>
           <div class="progress-track">
             <div id="tocProgressFill" class="progress-fill"></div>
           </div>
         </div>
+
         <input
           type="search"
           id="tocFilterInput"
-          class="toc-filter-input"
-          placeholder="Filter sections across guidelines..."
+          class="sidebar-filter-input"
+          placeholder="Filter TOC sections or articles..."
           aria-label="Filter Table of Contents"
           autocomplete="off"
         />
+
+        <label style="display:flex;align-items:center;gap:6px;font-size:0.75rem;font-weight:600;color:var(--text-secondary);cursor:pointer;padding:2px 4px;">
+          <input type="checkbox" id="autoHideSidebarToggle" />
+          <span>Auto-hide sidebar on section select</span>
+        </label>
+
+        <div id="tocGroupsContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
-      <div id="tocList" class="toc-list"></div>
+
+      <!-- Pane B: Annexes & Appendices Navigator -->
+      <div id="pane-annexes" class="sidebar-pane">
+        <div class="side-card-sub">Jump directly to any Annex (Category II Guide) or Appendix (Digital Learning Guide). Automatically switches guidelines.</div>
+        <div id="annexesNavContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Pane C: Interactive CEU Calculator & Credit Tracker -->
+      <div id="pane-ceu" class="sidebar-pane">
+        <div id="sidebarCeuContainer" style="display:flex;flex-direction:column;gap:9px;"></div>
+      </div>
+
+      <!-- Pane D: Bookmarks & Saved Notes -->
+      <div id="pane-bookmarks" class="sidebar-pane">
+        <div id="sidebarBookmarksContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
     </aside>
 
-    <section id="docStage" class="doc-stage" aria-live="polite"></section>
-  </main>
-
-  <!-- ========================================================================
-       BOOKMARKS MODAL
-       ======================================================================== -->
-  <div id="bookmarksModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookmarksModalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="bookmarksModalTitle">Saved CPD Bookmarks</h3>
-        <button type="button" id="closeBookmarksBtn" class="action-btn">✕ Close</button>
-      </div>
-      <div id="bookmarksBody" class="modal-body"></div>
-    </div>
+    <main id="docStage" class="doc-stage" role="main" aria-live="polite"></main>
   </div>
 
   <!-- ========================================================================
-       FOOTER ATTRIBUTION
+       FOOTER WITH PERSONAL ATTRIBUTION
        ======================================================================== -->
   <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <div>Federal Ministry of Health (Ethiopia) Continuing Professional Development Portal • Complete Regulatory &amp; Implementation Reference</div>
-      <div class="attribution-note">Solomon Abebe (MD, MPH/RH) • Eka Kotebe Hospital</div>
+      <div>Federal Ministry of Health (Ethiopia) Continuing Professional Development Regulatory &amp; Implementation Portal</div>
+      <div class="attribution-note">Compiled &amp; Developed by Solomon Abebe (MD, MPH/RH) • Eka Kotebe Hospital</div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       STRUCTURED DATA & APPLICATION LOGIC (IMMEDIATE RENDER ON LOAD)
+       COMPLETE STRUCTURED GUIDELINE DATA & VANILLA JS ENGINE
        ======================================================================== -->
   <script>
     (function () {
       "use strict";
 
       /* --------------------------------------------------------------------
-         1. STRUCTURED DATA FOR ALL THREE ETHIOPIAN MoH CPD DOCUMENTS
+         1. COMPLETE STRUCTURED CONTENT OF ALL THREE ETHIOPIAN MoH GUIDELINES
          -------------------------------------------------------------------- */
       const CPD_DOCUMENTS = {
         directive: {
           id: "directive",
           badge: "Guideline 1 • Nov 2018",
           title: "Directive on Continuing Professional Development for Health Professionals",
-          subtitle: "Federal Democratic Republic of Ethiopia Ministry of Health • November 2018 • Signed by Dr. Amir Aman",
+          subtitle: "Federal Democratic Republic of Ethiopia Ministry of Health • November 2018 • Dr. Amir Aman",
           chips: [
-            "Preamble & Delegation (Art. 55(3) Proc. 661/2009 & Art. 66(1) Reg.)",
+            "Statutory Delegation: Art. 55(3) Proc. 661/2009 & Art. 66(1) Reg.",
             "Parts One–Four (Articles 1–21)",
             "30 CEUs/Year • 90 CEUs/3 Years • Max 15 CEUs/Course"
           ],
-          summary: "Establishes the legal and regulatory framework for Continuing Professional Development (CPD) in Ethiopia, linking CEU requirements to health professional re-licensure, accreditor and provider obligations, stakeholder duties, credit rules, conflict of interest, complaints, and effective date.",
+          summary: "Governs all health professionals practicing in Ethiopia, CPD accreditors, and CPD service providers. Establishes mandatory Continuing Education Unit (CEU) requirements for re-licensure, stakeholder duties, accreditation validity and record retention rules, credit allocation limits, conflict of interest, and complaint procedures.",
           sections: [
             {
               id: "dir-preamble",
@@ -1374,7 +1812,7 @@ Eka kotebe Hospital CPD Guidelines
                 <p><strong>Whereas</strong> it is found necessary to systematically organize the fragmented continuing professional development activities in Ethiopia;</p>
                 <p><strong>Whereas</strong>, to link with re-licensing, continuing professional development is one of the main regulatory requirement provided under the Food, Medicine and Healthcare Administration and Control Regulation for re-licensure;</p>
                 <div class="callout">
-                  <strong>Statutory Authority:</strong> Now, therefore, the Ministry has adopted this directive as per the delegation given by Ethiopian Food, Medicine and Health Care Administration and Control Authority to perform all the CPD activities given to the authority in accordance with <strong>Article 55 (3)</strong> of the Food, Medicine, Health Care Administration and Control Proclamation and <strong>Article 66 (1)</strong> of the Food, Medicine and Healthcare Administration and Control Regulation.
+                  <strong>Legal Basis:</strong> Now, therefore, the Ministry has adopted this directive as per the delegation given by Ethiopian Food, Medicine and Health Care Administration and Control Authority to perform all the CPD activities given to the authority in accordance with <strong>Article 55 (3)</strong> of the Food, Medicine, Health Care Administration and Control Proclamation and <strong>Article 66 (1)</strong> of the Food, Medicine and Healthcare Administration and Control Regulation.
                 </div>
               `
             },
@@ -1671,7 +2109,7 @@ Eka kotebe Hospital CPD Guidelines
 
         cat2: {
           id: "cat2",
-          badge: "Guideline 2 • Mar/Jun 2025",
+          badge: "Guideline 2 • Mar 2025",
           title: "Category II Continuing Professional Development (CPD) Implementation Guide",
           subtitle: "Ministry of Health – Ethiopia • Addis Ababa • March 2025 / Endorsed June 2025 • HRDI-LEO",
           chips: [
@@ -1852,7 +2290,7 @@ Eka kotebe Hospital CPD Guidelines
               title: "Section 6: Annexes A–L & Category II CPD Definitions",
               html: `
                 <div class="sub-block" id="cat2-annex-a">
-                  <h4>Annex-A: NCPDC Category II CPD Activities CEU Allocation Checklist (Interactive)</h4>
+                  <h4>Annex-A: NCPDC Category II CPD Activities CEU Allocation Checklist (11 Items)</h4>
                   <div class="interactive-box">
                     <div class="interactive-toolbar">
                       <span class="interactive-status" id="annexAStatus">0 / 11 criteria evaluated</span>
@@ -1863,11 +2301,15 @@ Eka kotebe Hospital CPD Guidelines
                 </div>
 
                 <div class="sub-block" id="cat2-annex-b">
-                  <h4>Annex-B: Grand Round Sessions / Case Management Reporting Format (Interactive)</h4>
+                  <h4>Annex-B: Grand Round Sessions / Case Management Reporting Format (Printable &amp; Copyable)</h4>
                   <div class="interactive-box">
                     <div class="interactive-toolbar">
-                      <span class="interactive-status">Saved locally in browser</span>
-                      <button type="button" class="action-btn" id="resetAnnexBBtn">Clear Form</button>
+                      <span class="interactive-status">Auto-saved locally</span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="action-btn" data-copy-template="annexB">📋 Copy Form</button>
+                        <button type="button" class="action-btn" onclick="window.print()">🖨️ Print</button>
+                        <button type="button" class="action-btn" id="resetAnnexBBtn">Clear</button>
+                      </div>
                     </div>
                     <div class="form-grid">
                       <div class="field-group"><label>Hospital / Facility Name</label><input type="text" class="inward-field" data-save-key="b_facility" placeholder="Enter hospital/facility name" /></div>
@@ -1887,13 +2329,55 @@ Eka kotebe Hospital CPD Guidelines
                 </div>
 
                 <div class="sub-block" id="cat2-annex-c-l">
-                  <h4>Annexes C–L Summary &amp; Category II Definitions</h4>
-                  <p><strong>Annex-C:</strong> Grand Round / Case Management Attendance (No, Title [Dr, Prof, Nr], Full Name in BLOCK LETTERS, Profession, Department(s) Represented, Remark; signed by Department Head).</p>
-                  <p><strong>Annex-D &amp; E:</strong> Brief Communication (Morning Sessions / Journal Club) Reporting &amp; Weekly Friday Attendance Format (Service Unit(s)).</p>
-                  <p><strong>Annex-F &amp; G:</strong> Seminar / Panel Discussion Reporting &amp; Attendance Format.</p>
-                  <p><strong>Annex-H &amp; I:</strong> Workshop Reporting &amp; Attendance Format.</p>
-                  <p><strong>Annex-J:</strong> Research / Case Report Reporting Format (Title, Date Published, Journal name/volume/issue/website, Type, PI, Collaborators, Abstract/DOI/URL, Objectives, Applicant signature).</p>
-                  <p><strong>Annex-K &amp; L:</strong> Educational Visit Reporting (Place, Duration from/to, Summary, Objectives, Post-visit expectations &amp; deliverables) &amp; Attendance Format.</p>
+                  <h4>Annexes C–L Copyable / Printable Formats &amp; Definitions Matrix</h4>
+
+                  <div class="template-block" id="tpl-annex-c">
+                    <div class="template-header">
+                      <strong>Annex-C: Grand Round Sessions / Case Management Attendance Format</strong>
+                      <button type="button" class="action-btn" data-copy-text="ANNEX-C: GRAND ROUND SESSIONS / CASE MANAGEMENT ATTENDANCE FORMAT&#10;Hospital/Facility Name: _____________ | Department: _____________ | Date: ___/___/___&#10;Columns: No. | Title (Dr, Prof, Nr) | Full Name (First, Middle, Last in BLOCK LETTERS) | Profession | Department(s) Represented | Signature | Remark&#10;Verified &amp; Signed by Department Head: Name ____________ Signature ________ Date ________">📋 Copy Format</button>
+                    </div>
+                    <p>Columns: <strong>No.</strong> | <strong>Title (Dr, Prof, Nr)</strong> | <strong>Full Name (First, Middle, Last in BLOCK LETTERS)</strong> | <strong>Profession</strong> | <strong>Department(s) Represented</strong> | <strong>Signature</strong> | <strong>Remark</strong>. Authorized with Department Head signature &amp; stamp.</p>
+                  </div>
+
+                  <div class="template-block" id="tpl-annex-de">
+                    <div class="template-header">
+                      <strong>Annex-D &amp; E: Brief Communication (Morning Session / Journal Club) Reporting &amp; Weekly Friday Attendance Format</strong>
+                      <button type="button" class="action-btn" data-copy-text="ANNEX-D &amp; E: BRIEF COMMUNICATION (MORNING SESSION / JOURNAL CLUB) REPORTING &amp; ATTENDANCE&#10;Facility: _____________ | Service Unit(s): _____________ | Week/Friday Date: ___/___/___&#10;Topic / Journal Article Cited: ___________________________ | Moderator (Consultant): _____________&#10;Attendance Columns: No. | Title | Full Name (BLOCK LETTERS) | Profession | Service Unit | Mon-Fri Attendance | Signature">📋 Copy Format</button>
+                    </div>
+                    <p>Documents Service Unit(s), session topic/article citation, consultant moderator summary, and weekly Friday attendance sign-off.</p>
+                  </div>
+
+                  <div class="template-block" id="tpl-annex-fg">
+                    <div class="template-header">
+                      <strong>Annex-F &amp; G: Seminar / Panel Discussion / Structured Health Education Reporting &amp; Attendance Format</strong>
+                      <button type="button" class="action-btn" data-copy-text="ANNEX-F &amp; G: SEMINAR / PANEL DISCUSSION / STRUCTURED HEALTH EDUCATION REPORTING &amp; ATTENDANCE&#10;Facility/Organization: _____________ | Topic: _______________________ | Date: ___/___/___ | Duration: ______&#10;Presenter/Moderator/Panelists: _______________________ | Target Audience (&lt;=25 for Seminar): _________&#10;Attendance Columns: No. | Full Name | Profession | Role (Moderator/Panelist/Participant) | Signature">📋 Copy Format</button>
+                    </div>
+                    <p>Captures session title, announcement date (≥1 week prior for seminars), duration (30 min–2 hr for panels; ≥15 min for brief health education), and participant signatures.</p>
+                  </div>
+
+                  <div class="template-block" id="tpl-annex-hi">
+                    <div class="template-header">
+                      <strong>Annex-H &amp; I: Workshop Reporting &amp; Attendance Format</strong>
+                      <button type="button" class="action-btn" data-copy-text="ANNEX-H &amp; I: WORKSHOP REPORTING &amp; ATTENDANCE FORMAT&#10;Organizing Institution: _____________ | Workshop Title: _______________________ | Venue: _________&#10;Date(s): ___/___/___ | Contact Hours: ______ | Facilitator(s): _______________________&#10;Objectives &amp; Summary: ___________________________________________________________&#10;Attendance Columns: No. | Full Name | Profession | Organization | Role (Facilitator/Attendee) | Hours | Signature">📋 Copy Format</button>
+                    </div>
+                    <p>Records defined title/objectives, contact hours (Facilitator 2 CEU/hr; Attendee 0.5 CEU/hr), and verified participant attendance.</p>
+                  </div>
+
+                  <div class="template-block" id="tpl-annex-j">
+                    <div class="template-header">
+                      <strong>Annex-J: Research Publication / Case Report Reporting Format</strong>
+                      <button type="button" class="action-btn" data-copy-text="ANNEX-J: RESEARCH PUBLICATION / CASE REPORT REPORTING FORMAT&#10;Article/Book Title: ___________________________________________ | Date Published: ___/___/___&#10;Journal Name, Volume, Issue &amp; DOI/URL: ___________________________________________________&#10;Publication Type (Original/Review/Case Report/Book Chapter): _____________ | Indexing (PubMed/Scopus/WoS/MoE): ________&#10;Principal Investigator (15 CEU) / Co-Authors (5 CEU): _______________________________________&#10;Abstract &amp; Objectives: _____________________________________ | Applicant Signature: __________">📋 Copy Format</button>
+                    </div>
+                    <p>Captures Title, Date Published, Journal name/volume/issue/DOI/URL, Type, PI/Co-author role, Abstract, Objectives, and Applicant signature.</p>
+                  </div>
+
+                  <div class="template-block" id="tpl-annex-kl">
+                    <div class="template-header">
+                      <strong>Annex-K &amp; L: Educational Visit Reporting &amp; Attendance Format</strong>
+                      <button type="button" class="action-btn" data-copy-text="ANNEX-K &amp; L: EDUCATIONAL VISIT REPORTING &amp; ATTENDANCE FORMAT&#10;Host Institution/Place: _______________________ | Duration From: ___/___/___ To: ___/___/___&#10;Visit Objectives &amp; Summary of Observations: _______________________________________________&#10;Post-Visit Expectations &amp; Organizational Customization Deliverables: _________________________&#10;Attendance Columns: No. | Full Name | Profession | Department | Signature">📋 Copy Format</button>
+                    </div>
+                    <p>Documents host institution, dates, summary, objectives, post-visit organizational customization deliverables (2 CEU/visit), and participant attendance.</p>
+                  </div>
 
                   <h5>Category II CPD Activities Definitions &amp; Evidence Matrix</h5>
                   <div class="table-wrap">
@@ -1922,13 +2406,13 @@ Eka kotebe Hospital CPD Guidelines
 
         digital: {
           id: "digital",
-          badge: "Guideline 3 • Mar/Jun 2025",
+          badge: "Guideline 3 • Mar 2025",
           title: "Digital Learning Guide for CPD Program",
           subtitle: "Ministry of Health – Ethiopia • Addis Ababa • March 2025 / Endorsed June 2025 • HRDI-LEO",
           chips: [
             "490,016 Total Health Workforce (2017 EFY)",
             "Sections 1–8 • Governance, DLU, ADDIE, LMS, iHRIS & AI",
-            "Appendices A–H (55-Item Course Evaluation Checklist)"
+            "Appendices A–H (55-Item Evaluation Checklist)"
           ],
           summary: "Sets standards and governance for digital and blended CPD in Ethiopia, covering the Digital Learning Unit (DLU), instructional design (ADDIE, micro-teaching 10–30 min, ≤30 min sessions, ≤8 linear sessions), infrastructure & DRP, LMS/iHRIS integration, AI, data security, accreditation, and Appendices A–H.",
           sections: [
@@ -2051,7 +2535,56 @@ Eka kotebe Hospital CPD Guidelines
               id: "dig-appendices",
               title: "Appendices A–H (Including Interactive 55-Item Course Evaluation Checklist)",
               html: `
-                <p><strong>Appendix A:</strong> Declaration Statement to Upload Electronic Course Material to LMS. <strong>Appendix B:</strong> ADDIE Model (Analysis, Design, Development, Implementation, Evaluation). <strong>Appendix C:</strong> Blended Learning Models (F2F Driver, Flex, Rotation/Flipped Classroom, Online Driver). <strong>Appendix D:</strong> Stakeholder Roles (MoH &amp; Steering Committee, RHBs/RRBs, Accreditors, Providers/DLU, Associations, Partners, Health Professionals). <strong>Appendix E:</strong> Category I vs. Category II Digital Learning. <strong>Appendix F:</strong> Collaboration Tool &amp; AI Selection Criteria. <strong>Appendix G:</strong> Sample Copyright Permissions Request Letter.</p>
+                <div class="template-block" id="dig-app-a">
+                  <div class="template-header">
+                    <strong>Appendix A: Declaration Statement to Upload Electronic Course Material to LMS</strong>
+                    <button type="button" class="action-btn" data-copy-text="APPENDIX A: DECLARATION STATEMENT TO UPLOAD ELECTRONIC COURSE MATERIAL TO LMS&#10;I/We hereby declare that the submitted electronic CPD course package is original or properly licensed, complies with Ethiopian MoH Digital Learning Standards, respects intellectual property/copyright laws, and is authorized for upload onto the accredited LMS.&#10;Provider Name: _____________________ | Authorized Representative: _____________________ | Signature &amp; Stamp: __________ | Date: ___/___/___">📋 Copy Declaration</button>
+                  </div>
+                  <p>Formal provider declaration attesting originality, copyright clearance, and compliance with MoH Digital Learning Standards prior to LMS deployment.</p>
+                </div>
+
+                <div class="template-block" id="dig-app-b">
+                  <div class="template-header">
+                    <strong>Appendix B: ADDIE Instructional Design Model (Analysis, Design, Development, Implementation, Evaluation)</strong>
+                  </div>
+                  <p><strong>Analysis</strong> (learner &amp; gap assessment) → <strong>Design</strong> (SMART objectives, blueprint, storyboard) → <strong>Development</strong> (multimedia authoring, SCORM packaging, pilot QA) → <strong>Implementation</strong> (LMS rollout, facilitator &amp; learner support) → <strong>Evaluation</strong> (formative &amp; summative assessment, Kirkpatrick levels).</p>
+                </div>
+
+                <div class="template-block" id="dig-app-c">
+                  <div class="template-header">
+                    <strong>Appendix C: Blended Learning Models</strong>
+                  </div>
+                  <p><strong>1. Face-to-Face Driver Model</strong> • <strong>2. Flex Model</strong> • <strong>3. Rotation Model (Flipped Classroom Model)</strong> • <strong>4. Online Driver Model</strong>.</p>
+                </div>
+
+                <div class="template-block" id="dig-app-d">
+                  <div class="template-header">
+                    <strong>Appendix D: Stakeholder Roles &amp; Responsibilities Matrix</strong>
+                  </div>
+                  <p>Defines digital CPD governance duties across <strong>MoH &amp; Steering Committee</strong>, <strong>RHBs/RRBs</strong>, <strong>CPD Accreditors</strong>, <strong>CPD Providers / DLU</strong>, <strong>Professional Associations</strong>, <strong>Development Partners</strong>, and <strong>Health Professionals</strong>.</p>
+                </div>
+
+                <div class="template-block" id="dig-app-e">
+                  <div class="template-header">
+                    <strong>Appendix E: Comparison of Category I vs. Category II Digital Learning</strong>
+                  </div>
+                  <p>Contrasts structured, accredited, pre-assessed e-learning courses (Category I) against live webinars, virtual journal clubs, online communities of practice, and digital case discussions (Category II).</p>
+                </div>
+
+                <div class="template-block" id="dig-app-f">
+                  <div class="template-header">
+                    <strong>Appendix F: Collaboration Tool &amp; AI Selection Criteria</strong>
+                  </div>
+                  <p>Evaluates security/privacy compliance, low-bandwidth optimization, accessibility, interoperability with LMS/iHRIS, pedagogical alignment, and ethical AI guardrails.</p>
+                </div>
+
+                <div class="template-block" id="dig-app-g">
+                  <div class="template-header">
+                    <strong>Appendix G: Sample Copyright Permissions Request Letter</strong>
+                    <button type="button" class="action-btn" data-copy-text="APPENDIX G: SAMPLE COPYRIGHT PERMISSIONS REQUEST LETTER&#10;Date: ___/___/___&#10;To: [Rights Holder / Publisher Name]&#10;Subject: Request for Permission to Reproduce Copyrighted Material in Ethiopian MoH Accredited Digital CPD Course&#10;Dear [Name],&#10;We respectfully request non-exclusive educational permission to include [Title, Author, Page/Figure/Table, DOI/ISBN] within our non-commercial Continuing Professional Development (CPD) digital course for Ethiopian health professionals. Full attribution will be provided.&#10;Sincerely, [Name, Title, CPD Provider Institution, Contact Details]">📋 Copy Letter</button>
+                  </div>
+                  <p>Standardized request template for obtaining written permission to reuse third-party figures, tables, videos, or text in digital CPD modules.</p>
+                </div>
 
                 <div class="sub-block" id="dig-app-h">
                   <h4>Appendix H: Digital Learning Course Evaluation Checklist (55 Items &amp; Accreditor Decision)</h4>
@@ -2059,7 +2592,10 @@ Eka kotebe Hospital CPD Guidelines
                   <div class="interactive-box">
                     <div class="interactive-toolbar">
                       <span class="interactive-status" id="appHStatus">0 / 55 items evaluated</span>
-                      <button type="button" class="action-btn" id="resetAppHBtn">Reset Evaluation</button>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="action-btn" onclick="window.print()">🖨️ Print Checklist</button>
+                        <button type="button" class="action-btn" id="resetAppHBtn">Reset Evaluation</button>
+                      </div>
                     </div>
 
                     <div class="form-grid">
@@ -2096,9 +2632,44 @@ Eka kotebe Hospital CPD Guidelines
 
       const DOC_ORDER = ["directive", "cat2", "digital"];
 
-      /* --------------------------------------------------------------------
-         2. CHECKLIST ITEMS FOR ANNEX-A (11) & APPENDIX H (55)
-         -------------------------------------------------------------------- */
+      const ANNEX_APPENDIX_NAV = [
+        { docId: "cat2", badge: "Annex-A", title: "Annex-A: NCPDC Category II CEU Allocation Checklist (11 Items)", targetId: "cat2-annex-a" },
+        { docId: "cat2", badge: "Annex-B", title: "Annex-B: Grand Round / Case Management Reporting Format", targetId: "cat2-annex-b" },
+        { docId: "cat2", badge: "Annex-C", title: "Annex-C: Grand Round / Case Management Attendance Format", targetId: "tpl-annex-c" },
+        { docId: "cat2", badge: "Annexes D–E", title: "Annexes D & E: Morning Session / Journal Club Formats", targetId: "tpl-annex-de" },
+        { docId: "cat2", badge: "Annexes F–G", title: "Annexes F & G: Seminar / Panel / Health Education Formats", targetId: "tpl-annex-fg" },
+        { docId: "cat2", badge: "Annexes H–I", title: "Annexes H & I: Workshop Reporting & Attendance Formats", targetId: "tpl-annex-hi" },
+        { docId: "cat2", badge: "Annex-J", title: "Annex-J: Research Publication / Case Report Format", targetId: "tpl-annex-j" },
+        { docId: "cat2", badge: "Annexes K–L", title: "Annexes K & L: Educational Visit Reporting & Attendance Formats", targetId: "tpl-annex-kl" },
+        { docId: "digital", badge: "Appendix A", title: "Appendix A: LMS Electronic Course Upload Declaration", targetId: "dig-app-a" },
+        { docId: "digital", badge: "Appendix B", title: "Appendix B: ADDIE Instructional Design Model", targetId: "dig-app-b" },
+        { docId: "digital", badge: "Appendix C", title: "Appendix C: Blended Learning Models (F2F, Flex, Rotation, Online)", targetId: "dig-app-c" },
+        { docId: "digital", badge: "Appendix D", title: "Appendix D: Digital CPD Stakeholder Roles Matrix", targetId: "dig-app-d" },
+        { docId: "digital", badge: "Appendix E", title: "Appendix E: Category I vs. Category II Digital Learning", targetId: "dig-app-e" },
+        { docId: "digital", badge: "Appendix F", title: "Appendix F: Collaboration Tool & AI Selection Criteria", targetId: "dig-app-f" },
+        { docId: "digital", badge: "Appendix G", title: "Appendix G: Sample Copyright Permissions Request Letter", targetId: "dig-app-g" },
+        { docId: "digital", badge: "Appendix H", title: "Appendix H: 55-Item Digital Course Evaluation Checklist", targetId: "dig-app-h" }
+      ];
+
+      const CEU_CATEGORY_PRESETS = [
+        { id: "cat1_course", label: "Category I Accredited Course (Max 15 CEU/course)", defaultCeu: 15, maxSingle: 15, capPerCycle: null },
+        { id: "pub_principal", label: "2.1 Research: Principal Author (15 CEU)", defaultCeu: 15, maxSingle: 15, capPerCycle: null },
+        { id: "pub_coauthor", label: "2.1 Research: Co-Author / Editor (5 CEU)", defaultCeu: 5, maxSingle: 5, capPerCycle: null },
+        { id: "pub_reviewer", label: "2.1 Research: Article/Chapter Reviewer (3 CEU)", defaultCeu: 3, maxSingle: 3, capPerCycle: null },
+        { id: "edu_activity", label: "2.2 Thesis Advisor/Examiner/Guest Lecturer (3 CEU, max 2/cycle)", defaultCeu: 3, maxSingle: 3, capPerCycle: 2 },
+        { id: "conf_oral", label: "2.3 Conference: Oral Presenter (10 CEU, max 2/cycle)", defaultCeu: 10, maxSingle: 10, capPerCycle: 2 },
+        { id: "conf_poster", label: "2.3 Conference: Poster Presenter (5 CEU, max 2/cycle)", defaultCeu: 5, maxSingle: 5, capPerCycle: 2 },
+        { id: "conf_attend", label: "2.3 Conference: Attendant (0.25 CEU/hr, max 4/cycle)", defaultCeu: 1, maxSingle: 15, capPerCycle: 4 },
+        { id: "twg_module", label: "2.3 TWG Module (5 CEU) / Reviewer (3 CEU, max 3/cycle)", defaultCeu: 5, maxSingle: 5, capPerCycle: 3 },
+        { id: "workshop", label: "2.4 Workshop (Lead 2 CEU/hr or Attend 0.5 CEU/hr, max 4/cycle)", defaultCeu: 2, maxSingle: 15, capPerCycle: 4 },
+        { id: "morning_jc", label: "2.5 Morning Session / Journal Club (1 CEU/session, max 4/cycle)", defaultCeu: 1, maxSingle: 1, capPerCycle: 4 },
+        { id: "grand_round", label: "2.6 Grand Round (Lead 2 CEU or Attend 0.5 CEU, max 6/cycle)", defaultCeu: 2, maxSingle: 2, capPerCycle: 6 },
+        { id: "seminar_webinar", label: "2.7 Seminar / Webinar (Lead 2 CEU or Attend 0.5 CEU, max 2/cycle)", defaultCeu: 2, maxSingle: 2, capPerCycle: 2 },
+        { id: "health_ed", label: "2.8 Structured Health Education Presenter (1 CEU, max 6/cycle)", defaultCeu: 1, maxSingle: 1, capPerCycle: 6 },
+        { id: "panel", label: "2.9 Panel Discussion (Mod 1 CEU/hr or Panelist 0.5/hr, max 4/cycle)", defaultCeu: 1, maxSingle: 2, capPerCycle: 4 },
+        { id: "ed_visit", label: "2.10 Educational Visit (2 CEU/visit, max 2/cycle)", defaultCeu: 2, maxSingle: 2, capPerCycle: 2 }
+      ];
+
       const ANNEX_A_ITEMS = [
         "Name of the applicant (Individual or department)",
         "Title of the Category II CPD Activity is well written?",
@@ -2173,72 +2744,62 @@ Eka kotebe Hospital CPD Guidelines
       ];
 
       /* --------------------------------------------------------------------
-         3. STATE MANAGEMENT WITH SAFE FALLBACK & LOCALSTORAGE PERSISTENCE
+         2. STATE & LOCALSTORAGE PERSISTENCE
          -------------------------------------------------------------------- */
-      const STORAGE_KEY = "ethiopia_moh_cpd_portal_v3";
+      const STORAGE_KEY = "ethiopia_moh_cpd_sidebar_portal_v1";
 
       const state = {
         activeDoc: "directive",
         activeSectionId: "",
+        activeHubTab: "toc",
         theme: "light",
-        tocCollapsed: false,
-        tocGroupExpanded: {
-          directive: true,
-          cat2: true,
-          digital: true
-        },
+        fullReading: false,
+        autoHideSidebar: window.innerWidth <= 1024,
+        sidebarCollapsed: window.innerWidth <= 1024,
+        tocGroupExpanded: { directive: true, cat2: true, digital: true },
         readSections: {},
         bookmarks: [],
+        savedNotes: "",
         formValues: {},
         checklistChecked: {},
         checklistChoice: {},
-        appHDecision: ""
+        checklistRemark: {},
+        appHDecision: "",
+        ceuSelectedYear: "Year 1",
+        ceuEntries: []
       };
 
       function loadSavedState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (parsed && CPD_DOCUMENTS[parsed.activeDoc]) {
-            state.activeDoc = parsed.activeDoc;
-          }
-          if (parsed && typeof parsed.activeSectionId === "string") {
-            state.activeSectionId = parsed.activeSectionId;
-          }
-          if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
-            state.theme = parsed.theme;
-          }
-          if (parsed && typeof parsed.tocCollapsed === "boolean") {
-            state.tocCollapsed = parsed.tocCollapsed;
-          }
-          if (parsed && parsed.tocGroupExpanded && typeof parsed.tocGroupExpanded === "object") {
+          const p = JSON.parse(raw);
+          if (p && CPD_DOCUMENTS[p.activeDoc]) state.activeDoc = p.activeDoc;
+          if (p && typeof p.activeSectionId === "string") state.activeSectionId = p.activeSectionId;
+          if (p && ["toc", "annexes", "ceu", "bookmarks"].includes(p.activeHubTab)) state.activeHubTab = p.activeHubTab;
+          if (p && (p.theme === "light" || p.theme === "dark")) state.theme = p.theme;
+          if (p && typeof p.fullReading === "boolean") state.fullReading = p.fullReading;
+          if (p && typeof p.autoHideSidebar === "boolean") state.autoHideSidebar = p.autoHideSidebar;
+          if (p && typeof p.sidebarCollapsed === "boolean") state.sidebarCollapsed = p.sidebarCollapsed;
+          if (p && p.tocGroupExpanded && typeof p.tocGroupExpanded === "object") {
             state.tocGroupExpanded = {
-              directive: parsed.tocGroupExpanded.directive !== false,
-              cat2: parsed.tocGroupExpanded.cat2 !== false,
-              digital: parsed.tocGroupExpanded.digital !== false
+              directive: p.tocGroupExpanded.directive !== false,
+              cat2: p.tocGroupExpanded.cat2 !== false,
+              digital: p.tocGroupExpanded.digital !== false
             };
           }
-          if (parsed && parsed.readSections && typeof parsed.readSections === "object") {
-            state.readSections = parsed.readSections;
-          }
-          if (parsed && Array.isArray(parsed.bookmarks)) {
-            state.bookmarks = parsed.bookmarks;
-          }
-          if (parsed && parsed.formValues && typeof parsed.formValues === "object") {
-            state.formValues = parsed.formValues;
-          }
-          if (parsed && parsed.checklistChecked && typeof parsed.checklistChecked === "object") {
-            state.checklistChecked = parsed.checklistChecked;
-          }
-          if (parsed && parsed.checklistChoice && typeof parsed.checklistChoice === "object") {
-            state.checklistChoice = parsed.checklistChoice;
-          }
-          if (parsed && typeof parsed.appHDecision === "string") {
-            state.appHDecision = parsed.appHDecision;
-          }
+          if (p && p.readSections && typeof p.readSections === "object") state.readSections = p.readSections;
+          if (p && Array.isArray(p.bookmarks)) state.bookmarks = p.bookmarks;
+          if (p && typeof p.savedNotes === "string") state.savedNotes = p.savedNotes;
+          if (p && p.formValues && typeof p.formValues === "object") state.formValues = p.formValues;
+          if (p && p.checklistChecked && typeof p.checklistChecked === "object") state.checklistChecked = p.checklistChecked;
+          if (p && p.checklistChoice && typeof p.checklistChoice === "object") state.checklistChoice = p.checklistChoice;
+          if (p && p.checklistRemark && typeof p.checklistRemark === "object") state.checklistRemark = p.checklistRemark;
+          if (p && typeof p.appHDecision === "string") state.appHDecision = p.appHDecision;
+          if (p && typeof p.ceuSelectedYear === "string") state.ceuSelectedYear = p.ceuSelectedYear;
+          if (p && Array.isArray(p.ceuEntries)) state.ceuEntries = p.ceuEntries;
         } catch (_err) {
-          // Safe fallback to defaults
+          // Ignore malformed storage
         }
       }
 
@@ -2246,20 +2807,27 @@ Eka kotebe Hospital CPD Guidelines
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (_err) {
-          // Ignore storage restrictions
+          // Ignore quota errors
         }
       }
 
       /* --------------------------------------------------------------------
-         4. DOM REFERENCES & RENDERING HELPERS
+         3. DOM REFERENCES & CORE HELPERS
          -------------------------------------------------------------------- */
-      const workspaceEl = document.getElementById("workspace");
-      const tocListEl = document.getElementById("tocList");
+      const topHeaderEl = document.getElementById("topHeader");
+      const appShellEl = document.getElementById("appShell");
+      const sidebarToggleBtnEl = document.getElementById("sidebarToggleBtn");
+      const sidebarToggleIconEl = document.getElementById("sidebarToggleIcon");
+      const sidebarBackdropEl = document.getElementById("sidebarBackdrop");
+      const tocGroupsContainerEl = document.getElementById("tocGroupsContainer");
       const tocFilterInputEl = document.getElementById("tocFilterInput");
+      const tocActiveDocBadgeEl = document.getElementById("tocActiveDocBadge");
       const tocProgressTextEl = document.getElementById("tocProgressText");
       const tocProgressFillEl = document.getElementById("tocProgressFill");
-      const tocDocLabelEl = document.getElementById("tocDocLabel");
-      const tocToggleIconEl = document.getElementById("tocToggleIcon");
+      const annexesNavContainerEl = document.getElementById("annexesNavContainer");
+      const sidebarCeuContainerEl = document.getElementById("sidebarCeuContainer");
+      const sidebarBookmarksContainerEl = document.getElementById("sidebarBookmarksContainer");
+      const sidebarBookmarkCountEl = document.getElementById("sidebarBookmarkCount");
       const docStageEl = document.getElementById("docStage");
       const searchInputEl = document.getElementById("globalSearchInput");
       const clearSearchBtnEl = document.getElementById("clearSearchBtn");
@@ -2270,22 +2838,23 @@ Eka kotebe Hospital CPD Guidelines
       const themeToggleBtnEl = document.getElementById("themeToggleBtn");
       const themeIconEl = document.getElementById("themeIcon");
       const themeLabelEl = document.getElementById("themeLabel");
-      const toggleTocBtnEl = document.getElementById("toggleTocBtn");
-      const bookmarkCountEl = document.getElementById("bookmarkCount");
-      const openBookmarksBtnEl = document.getElementById("openBookmarksBtn");
-      const bookmarksModalEl = document.getElementById("bookmarksModal");
-      const closeBookmarksBtnEl = document.getElementById("closeBookmarksBtn");
-      const bookmarksBodyEl = document.getElementById("bookmarksBody");
+      const autoHideSidebarToggleEl = document.getElementById("autoHideSidebarToggle");
 
       let searchMatches = [];
       let currentMatchIndex = -1;
+      let searchDebounceTimer = null;
 
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function syncHeaderOffset() {
+        document.documentElement.style.setProperty("--header-offset", "16px");
       }
 
       function applyTheme(themeName) {
@@ -2301,29 +2870,344 @@ Eka kotebe Hospital CPD Guidelines
         persistState();
       }
 
-      function applyTocState() {
-        const isOpen = !state.tocCollapsed;
-        workspaceEl.classList.toggle("toc-collapsed", !isOpen);
-        toggleTocBtnEl.setAttribute("aria-expanded", String(isOpen));
-        tocToggleIconEl.textContent = isOpen ? "▾" : "▸";
+      function applyFullReadingState() {
+        const active = Boolean(state.fullReading);
+        document.body.classList.toggle("full-reading", active);
       }
 
-      function setActiveSectionVisual(sectionId) {
-        state.activeSectionId = sectionId || "";
+      function toggleFullReading(forceState) {
+        state.fullReading = typeof forceState === "boolean" ? forceState : !state.fullReading;
+        applyFullReadingState();
         persistState();
-        tocListEl.querySelectorAll(".toc-link").forEach((el) => {
-          el.classList.toggle("active", el.dataset.targetId === state.activeSectionId);
+      }
+
+      function applySidebarState() {
+        const isCollapsed = Boolean(state.sidebarCollapsed);
+        appShellEl.classList.toggle("sidebar-collapsed", isCollapsed);
+        sidebarToggleBtnEl.setAttribute("aria-expanded", String(!isCollapsed));
+        sidebarToggleIconEl.textContent = isCollapsed ? "☰" : "✕";
+      }
+
+      function toggleSidebar(forceState) {
+        state.sidebarCollapsed = typeof forceState === "boolean" ? forceState : !state.sidebarCollapsed;
+        applySidebarState();
+        persistState();
+      }
+
+      function switchSidebarHubTab(hubKey) {
+        state.activeHubTab = hubKey;
+        persistState();
+        document.querySelectorAll(".hub-tab-btn").forEach((btn) => {
+          const active = btn.dataset.hub === hubKey;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".sidebar-pane").forEach((pane) => {
+          pane.classList.toggle("active", pane.id === `pane-${hubKey}`);
         });
       }
 
       function scrollElementIntoClearView(el) {
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        const clearance = 28;
-        const targetY = window.scrollY + rect.top - clearance;
+        const targetY = window.scrollY + rect.top - 18;
         window.scrollTo({
           top: Math.max(0, targetY),
           behavior: "smooth"
+        });
+      }
+
+      function autoCloseSidebarAfterNavigation() {
+        if (state.autoHideSidebar || window.innerWidth <= 1024) {
+          toggleSidebar(true);
+        }
+      }
+
+      function copyPlainText(text, btnEl) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          if (btnEl) {
+            const orig = btnEl.textContent;
+            btnEl.textContent = "✓ Copied";
+            setTimeout(() => {
+              btnEl.textContent = orig;
+            }, 1400);
+          }
+        } catch (_err) {
+          // Fallback ignored
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* --------------------------------------------------------------------
+         4. SIDEBAR HUB RENDERERS (TOC, ANNEXES, CEU TRACKER, BOOKMARKS)
+         -------------------------------------------------------------------- */
+      function updateTocProgress(doc) {
+        if (!doc || !doc.sections.length) return;
+        const total = doc.sections.length;
+        const readCount = doc.sections.filter((s) => Boolean(state.readSections[s.id])).length;
+        const pct = Math.round((readCount / total) * 100);
+        tocActiveDocBadgeEl.textContent = doc.badge;
+        tocProgressTextEl.textContent = `${readCount}/${total} (${pct}%)`;
+        tocProgressFillEl.style.width = `${pct}%`;
+      }
+
+      function renderSidebarToc() {
+        const currentDoc = CPD_DOCUMENTS[state.activeDoc] || CPD_DOCUMENTS.directive;
+        tocGroupsContainerEl.innerHTML = "";
+        const filterVal = tocFilterInputEl.value.trim().toLowerCase();
+        let anyShown = false;
+
+        DOC_ORDER.forEach((docKey) => {
+          const doc = CPD_DOCUMENTS[docKey];
+          const isCurrent = docKey === currentDoc.id;
+
+          const matchedSections = doc.sections.filter((sec) => {
+            if (!filterVal) return true;
+            return (
+              sec.title.toLowerCase().includes(filterVal) ||
+              doc.title.toLowerCase().includes(filterVal) ||
+              doc.badge.toLowerCase().includes(filterVal)
+            );
+          });
+
+          if (filterVal && matchedSections.length === 0) return;
+          anyShown = true;
+
+          const group = document.createElement("div");
+          group.className = "toc-group";
+
+          const expanded = filterVal ? true : Boolean(state.tocGroupExpanded[docKey]);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "toc-group-btn" + (isCurrent ? " current-doc" : "");
+          btn.setAttribute("aria-expanded", String(expanded));
+          btn.innerHTML = `<span>${escapeHtml(doc.badge)} (${matchedSections.length})</span><span class="chev">▾</span>`;
+
+          const wrap = document.createElement("div");
+          wrap.className = "toc-items-wrap" + (expanded ? "" : " collapsed");
+
+          btn.addEventListener("click", () => {
+            const next = !state.tocGroupExpanded[docKey];
+            state.tocGroupExpanded[docKey] = next;
+            persistState();
+            btn.setAttribute("aria-expanded", String(next));
+            wrap.classList.toggle("collapsed", !next);
+          });
+
+          matchedSections.forEach((sec) => {
+            const a = document.createElement("a");
+            a.href = `#${sec.id}`;
+            a.className = "toc-link";
+            if (state.readSections[sec.id]) a.classList.add("read-section");
+            if (isCurrent && state.activeSectionId === sec.id) a.classList.add("active");
+            a.textContent = sec.title;
+
+            a.addEventListener("click", (e) => {
+              e.preventDefault();
+              state.readSections[sec.id] = true;
+              state.activeSectionId = sec.id;
+              persistState();
+              autoCloseSidebarAfterNavigation();
+
+              if (state.activeDoc !== docKey) {
+                switchGuideline(docKey, sec.id);
+              } else {
+                renderSidebarToc();
+                scrollElementIntoClearView(document.getElementById(sec.id));
+              }
+            });
+
+            wrap.appendChild(a);
+          });
+
+          group.appendChild(btn);
+          group.appendChild(wrap);
+          tocGroupsContainerEl.appendChild(group);
+        });
+
+        if (!anyShown) {
+          tocGroupsContainerEl.innerHTML = `<div class="side-card-sub" style="text-align:center;padding:12px;">No TOC items match "${escapeHtml(tocFilterInputEl.value.trim())}".</div>`;
+        }
+
+        updateTocProgress(currentDoc);
+      }
+
+      function renderSidebarAnnexes() {
+        annexesNavContainerEl.innerHTML = "";
+        ANNEX_APPENDIX_NAV.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "side-card";
+
+          const docLabel = item.docId === "cat2" ? "Category II Guide (2025)" : "Digital Learning Guide (2025)";
+          card.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <span class="meta-chip teal">${escapeHtml(item.badge)}</span>
+              <span class="side-card-sub">${escapeHtml(docLabel)}</span>
+            </div>
+            <div class="side-card-title">${escapeHtml(item.title)}</div>
+          `;
+
+          const jumpBtn = document.createElement("button");
+          jumpBtn.type = "button";
+          jumpBtn.className = "action-btn";
+          jumpBtn.style.width = "100%";
+          jumpBtn.textContent = "Open & Jump →";
+          jumpBtn.addEventListener("click", () => {
+            autoCloseSidebarAfterNavigation();
+            switchGuideline(item.docId, item.targetId);
+          });
+
+          card.appendChild(jumpBtn);
+          annexesNavContainerEl.appendChild(card);
+        });
+      }
+
+      function renderSidebarCeuTracker() {
+        const years = ["Year 1", "Year 2", "Year 3"];
+        const yearTotals = { "Year 1": 0, "Year 2": 0, "Year 3": 0 };
+        const catCounts = {};
+
+        state.ceuEntries.forEach((entry) => {
+          const pts = Number(entry.points) || 0;
+          if (Object.prototype.hasOwnProperty.call(yearTotals, entry.year)) {
+            yearTotals[entry.year] += pts;
+          }
+          catCounts[entry.presetId] = (catCounts[entry.presetId] || 0) + 1;
+        });
+
+        const total3Yr = yearTotals["Year 1"] + yearTotals["Year 2"] + yearTotals["Year 3"];
+        const activeYrPts = yearTotals[state.ceuSelectedYear] || 0;
+
+        const warnings = [];
+        CEU_CATEGORY_PRESETS.forEach((p) => {
+          if (p.capPerCycle && (catCounts[p.id] || 0) > p.capPerCycle) {
+            warnings.push(`Cap exceeded on ${p.label} (${catCounts[p.id]}/${p.capPerCycle})`);
+          }
+        });
+
+        const yearBtns = years
+          .map(
+            (y) => `<button type="button" class="choice-btn ${state.ceuSelectedYear === y ? "selected" : ""}" data-side-year="${y}">${y}: ${yearTotals[y].toFixed(1)}</button>`
+          )
+          .join("");
+
+        const presetOptions = CEU_CATEGORY_PRESETS.map(
+          (p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`
+        ).join("");
+
+        const listHtml =
+          state.ceuEntries.length === 0
+            ? `<div class="side-card-sub">No activities logged yet.</div>`
+            : state.ceuEntries
+                .map(
+                  (e) => `
+                  <div class="side-card" style="padding:8px 9px;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                      <strong style="font-size:0.78rem;color:var(--text-primary);">${escapeHtml(e.title)}</strong>
+                      <span class="meta-chip emerald">${Number(e.points).toFixed(2)} CEU</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <span class="side-card-sub">${escapeHtml(e.year)}</span>
+                      <button type="button" class="choice-btn" data-side-del-ceu="${escapeHtml(e.id)}">Remove</button>
+                    </div>
+                  </div>
+                `
+                )
+                .join("");
+
+        sidebarCeuContainerEl.innerHTML = `
+          <div class="side-mini-grid">
+            <div class="side-metric">
+              <strong>${activeYrPts.toFixed(1)} / 30</strong>
+              <span>${escapeHtml(state.ceuSelectedYear)} (No rollover)</span>
+            </div>
+            <div class="side-metric">
+              <strong>${total3Yr.toFixed(1)} / 90</strong>
+              <span>3-Year Re-licensure</span>
+            </div>
+          </div>
+
+          <div class="status-pill-group">${yearBtns}</div>
+
+          ${
+            warnings.length
+              ? `<div class="callout" style="margin:0;padding:8px 10px;font-size:0.75rem;border-left-color:var(--brand-gold);"><strong>Rule Alert:</strong> ${escapeHtml(warnings.join("; "))}</div>`
+              : `<div class="side-card-sub">Rules: ≥30 CEU/yr, ≥90 CEU/3 yrs, max 15 CEU/single course.</div>`
+          }
+
+          <div class="side-card">
+            <input type="text" id="sideCeuTitle" class="side-field" placeholder="Activity or course name..." />
+            <select id="sideCeuPreset" class="side-field">${presetOptions}</select>
+            <div style="display:flex;gap:6px;">
+              <input type="number" id="sideCeuPts" class="side-field" step="0.25" min="0.25" max="15" value="15" style="width:90px;" />
+              <button type="button" id="sideCeuAddBtn" class="action-btn" style="flex:1;background:var(--brand-primary);color:#fff;border-color:var(--brand-primary);">+ Add CEU</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.78rem;">Logged Activities (${state.ceuEntries.length})</strong>
+            <button type="button" id="sideCeuClearBtn" class="choice-btn">Clear Log</button>
+          </div>
+          ${listHtml}
+        `;
+
+        const presetEl = document.getElementById("sideCeuPreset");
+        const ptsEl = document.getElementById("sideCeuPts");
+
+        presetEl.addEventListener("change", () => {
+          const found = CEU_CATEGORY_PRESETS.find((p) => p.id === presetEl.value);
+          if (found) {
+            ptsEl.max = String(found.maxSingle);
+            ptsEl.value = String(found.defaultCeu);
+          }
+        });
+
+        sidebarCeuContainerEl.querySelectorAll("[data-side-year]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.ceuSelectedYear = btn.getAttribute("data-side-year");
+            persistState();
+            renderSidebarCeuTracker();
+          });
+        });
+
+        document.getElementById("sideCeuAddBtn").addEventListener("click", () => {
+          const title = document.getElementById("sideCeuTitle").value.trim();
+          const chosen = CEU_CATEGORY_PRESETS.find((p) => p.id === presetEl.value) || CEU_CATEGORY_PRESETS[0];
+          const raw = parseFloat(ptsEl.value);
+          const safePts = Number.isFinite(raw) && raw > 0 ? Math.min(raw, chosen.maxSingle, 15) : chosen.defaultCeu;
+
+          state.ceuEntries.unshift({
+            id: "ceu_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+            year: state.ceuSelectedYear,
+            title: title || chosen.label,
+            presetId: chosen.id,
+            points: Number(safePts.toFixed(2))
+          });
+          persistState();
+          renderSidebarCeuTracker();
+        });
+
+        document.getElementById("sideCeuClearBtn").addEventListener("click", () => {
+          state.ceuEntries = [];
+          persistState();
+          renderSidebarCeuTracker();
+        });
+
+        sidebarCeuContainerEl.querySelectorAll("[data-side-del-ceu]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-side-del-ceu");
+            state.ceuEntries = state.ceuEntries.filter((e) => e.id !== id);
+            persistState();
+            renderSidebarCeuTracker();
+          });
         });
       }
 
@@ -2339,156 +3223,104 @@ Eka kotebe Hospital CPD Guidelines
           state.bookmarks.push({ docId, sectionId, title });
         }
         persistState();
-        updateBookmarkCount();
+        renderSidebarBookmarks();
         renderActiveGuideline(false);
       }
 
-      function updateBookmarkCount() {
-        bookmarkCountEl.textContent = String(state.bookmarks.length);
-      }
+      function renderSidebarBookmarks() {
+        sidebarBookmarkCountEl.textContent = String(state.bookmarks.length);
+        sidebarBookmarksContainerEl.innerHTML = "";
 
-      function renderBookmarksModal() {
-        bookmarksBodyEl.innerHTML = "";
+        const notesBox = document.createElement("div");
+        notesBox.className = "side-card";
+        notesBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="side-card-title">Personal CPD Scratchpad</span>
+            <button type="button" id="clearNotesBtn" class="choice-btn">Clear</button>
+          </div>
+          <textarea id="sideNotesArea" class="inward-textarea" style="min-height:80px;font-size:0.8rem;" placeholder="Save personal re-licensure reminders, accreditation numbers, or notes...">${escapeHtml(state.savedNotes)}</textarea>
+        `;
+        sidebarBookmarksContainerEl.appendChild(notesBox);
+
+        const notesArea = document.getElementById("sideNotesArea");
+        notesArea.addEventListener("input", () => {
+          state.savedNotes = notesArea.value;
+          persistState();
+        });
+
+        document.getElementById("clearNotesBtn").addEventListener("click", () => {
+          state.savedNotes = "";
+          notesArea.value = "";
+          persistState();
+        });
+
+        const headerRow = document.createElement("div");
+        headerRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-top:4px;";
+        headerRow.innerHTML = `<strong style="font-size:0.79rem;">Bookmarked Sections (${state.bookmarks.length})</strong>`;
+        if (state.bookmarks.length > 0) {
+          const clearAllBtn = document.createElement("button");
+          clearAllBtn.type = "button";
+          clearAllBtn.className = "choice-btn";
+          clearAllBtn.textContent = "Clear All";
+          clearAllBtn.addEventListener("click", () => {
+            state.bookmarks = [];
+            persistState();
+            renderSidebarBookmarks();
+            renderActiveGuideline(false);
+          });
+          headerRow.appendChild(clearAllBtn);
+        }
+        sidebarBookmarksContainerEl.appendChild(headerRow);
+
         if (state.bookmarks.length === 0) {
-          bookmarksBodyEl.innerHTML = `<p>No bookmarks saved yet. Click <strong>☆ Bookmark</strong> on any section card to bookmark it.</p>`;
+          const empty = document.createElement("div");
+          empty.className = "side-card-sub";
+          empty.textContent = "No sections bookmarked yet. Click ☆ Bookmark on any section card to save it here.";
+          sidebarBookmarksContainerEl.appendChild(empty);
           return;
         }
+
         state.bookmarks.forEach((bm) => {
-          const item = document.createElement("div");
-          item.className = "bookmark-item";
+          const card = document.createElement("div");
+          card.className = "side-card";
+          const docBadge = CPD_DOCUMENTS[bm.docId] ? CPD_DOCUMENTS[bm.docId].badge : bm.docId;
+          card.innerHTML = `
+            <span class="meta-chip" style="align-self:flex-start;">${escapeHtml(docBadge)}</span>
+            <div class="side-card-title">${escapeHtml(bm.title)}</div>
+          `;
+
+          const btnRow = document.createElement("div");
+          btnRow.style.cssText = "display:flex;gap:6px;";
 
           const jumpBtn = document.createElement("button");
           jumpBtn.type = "button";
-          jumpBtn.className = "bookmark-jump";
-          const docBadge = CPD_DOCUMENTS[bm.docId] ? CPD_DOCUMENTS[bm.docId].badge : bm.docId;
-          jumpBtn.textContent = `[${docBadge}] ${bm.title}`;
+          jumpBtn.className = "action-btn";
+          jumpBtn.style.flex = "1";
+          jumpBtn.textContent = "Jump →";
           jumpBtn.addEventListener("click", () => {
-            bookmarksModalEl.classList.remove("open");
+            autoCloseSidebarAfterNavigation();
             switchGuideline(bm.docId, bm.sectionId);
           });
 
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "action-btn";
-          delBtn.textContent = "Remove";
-          delBtn.addEventListener("click", () => {
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "choice-btn";
+          rmBtn.textContent = "✕";
+          rmBtn.title = "Remove bookmark";
+          rmBtn.addEventListener("click", () => {
             toggleBookmark(bm.docId, bm.sectionId, bm.title);
-            renderBookmarksModal();
           });
 
-          item.appendChild(jumpBtn);
-          item.appendChild(delBtn);
-          bookmarksBodyEl.appendChild(item);
+          btnRow.appendChild(jumpBtn);
+          btnRow.appendChild(rmBtn);
+          card.appendChild(btnRow);
+          sidebarBookmarksContainerEl.appendChild(card);
         });
       }
 
-      function updateTocProgress(doc) {
-        const total = doc.sections.length;
-        const readCount = doc.sections.filter((s) => Boolean(state.readSections[s.id])).length;
-        const pct = total > 0 ? Math.round((readCount / total) * 100) : 0;
-        tocProgressTextEl.textContent = `${pct}% (${readCount}/${total})`;
-        tocProgressFillEl.style.width = `${pct}%`;
-
-        tocListEl.querySelectorAll(".toc-link").forEach((link) => {
-          link.classList.toggle("read-section", Boolean(state.readSections[link.dataset.targetId]));
-        });
-      }
-
-      function renderToc(currentDoc) {
-        tocDocLabelEl.textContent = currentDoc.badge;
-        tocListEl.innerHTML = "";
-        const filterVal = tocFilterInputEl.value.trim().toLowerCase();
-        let anyVisibleItem = false;
-
-        DOC_ORDER.forEach((docKey) => {
-          const doc = CPD_DOCUMENTS[docKey];
-          const isCurrent = docKey === currentDoc.id;
-
-          const matchingSections = doc.sections.filter((sec) => {
-            if (!filterVal) return true;
-            return (
-              sec.title.toLowerCase().includes(filterVal) ||
-              doc.title.toLowerCase().includes(filterVal) ||
-              doc.badge.toLowerCase().includes(filterVal)
-            );
-          });
-
-          if (filterVal && matchingSections.length === 0) {
-            return;
-          }
-
-          anyVisibleItem = true;
-
-          const groupEl = document.createElement("div");
-          groupEl.className = "toc-doc-group";
-
-          const expanded = filterVal ? true : Boolean(state.tocGroupExpanded[docKey]);
-
-          const triggerBtn = document.createElement("button");
-          triggerBtn.type = "button";
-          triggerBtn.className = "toc-doc-trigger" + (isCurrent ? " is-current-doc" : "");
-          triggerBtn.setAttribute("aria-expanded", String(expanded));
-          triggerBtn.innerHTML = `
-            <span>${escapeHtml(doc.badge)} (${matchingSections.length})</span>
-            <span class="toc-chevron">▾</span>
-          `;
-
-          const itemsContainer = document.createElement("div");
-          itemsContainer.className = "toc-group-items" + (expanded ? "" : " collapsed");
-
-          triggerBtn.addEventListener("click", () => {
-            const nextExp = !state.tocGroupExpanded[docKey];
-            state.tocGroupExpanded[docKey] = nextExp;
-            persistState();
-            triggerBtn.setAttribute("aria-expanded", String(nextExp));
-            itemsContainer.classList.toggle("collapsed", !nextExp);
-          });
-
-          matchingSections.forEach((sec) => {
-            const a = document.createElement("a");
-            a.href = `#${sec.id}`;
-            a.className = "toc-link";
-            a.dataset.targetId = sec.id;
-            a.dataset.docId = docKey;
-            a.textContent = sec.title;
-
-            if (state.readSections[sec.id]) {
-              a.classList.add("read-section");
-            }
-            if (isCurrent && state.activeSectionId === sec.id) {
-              a.classList.add("active");
-            }
-
-            a.addEventListener("click", (e) => {
-              e.preventDefault();
-              state.readSections[sec.id] = true;
-              persistState();
-
-              if (state.activeDoc !== docKey) {
-                switchGuideline(docKey, sec.id);
-              } else {
-                setActiveSectionVisual(sec.id);
-                updateTocProgress(currentDoc);
-                const target = document.getElementById(sec.id);
-                scrollElementIntoClearView(target);
-              }
-            });
-
-            itemsContainer.appendChild(a);
-          });
-
-          groupEl.appendChild(triggerBtn);
-          groupEl.appendChild(itemsContainer);
-          tocListEl.appendChild(groupEl);
-        });
-
-        if (!anyVisibleItem) {
-          tocListEl.innerHTML = `<div class="toc-empty-msg">No sections match "${escapeHtml(tocFilterInputEl.value.trim())}".</div>`;
-        }
-
-        updateTocProgress(currentDoc);
-      }
-
+      /* --------------------------------------------------------------------
+         5. INTERACTIVE CHECKLISTS & FORMS IN MAIN READING PANE
+         -------------------------------------------------------------------- */
       function buildChecklist(container, items, prefix, choices, statusElId) {
         if (!container) return;
         container.innerHTML = "";
@@ -2499,7 +3331,8 @@ Eka kotebe Hospital CPD Guidelines
           const key = `${prefix}_${num}`;
           const checked = Boolean(state.checklistChecked[key]);
           const chosen = state.checklistChoice[key] || "";
-          if (checked || chosen) evaluated++;
+          const remark = state.checklistRemark[key] || "";
+          if (checked || chosen || remark.trim()) evaluated++;
 
           const row = document.createElement("div");
           row.className = "check-row-item";
@@ -2517,6 +3350,9 @@ Eka kotebe Hospital CPD Guidelines
           const desc = document.createElement("div");
           desc.innerHTML = `<strong>${num}.</strong> ${escapeHtml(text)}`;
 
+          const controls = document.createElement("div");
+          controls.className = "item-controls";
+
           const group = document.createElement("div");
           group.className = "status-pill-group";
           choices.forEach((cLabel) => {
@@ -2527,18 +3363,30 @@ Eka kotebe Hospital CPD Guidelines
             btn.addEventListener("click", () => {
               const nextVal = state.checklistChoice[key] === cLabel ? "" : cLabel;
               state.checklistChoice[key] = nextVal;
-              if (nextVal) {
-                state.checklistChecked[key] = true;
-              }
+              if (nextVal) state.checklistChecked[key] = true;
               persistState();
               buildChecklist(container, items, prefix, choices, statusElId);
             });
             group.appendChild(btn);
           });
 
+          const remarkInput = document.createElement("input");
+          remarkInput.type = "text";
+          remarkInput.className = "remark-input";
+          remarkInput.placeholder = "Remark...";
+          remarkInput.value = remark;
+          remarkInput.addEventListener("input", () => {
+            state.checklistRemark[key] = remarkInput.value;
+            if (remarkInput.value.trim()) state.checklistChecked[key] = true;
+            persistState();
+          });
+
+          controls.appendChild(group);
+          controls.appendChild(remarkInput);
+
           row.appendChild(cb);
           row.appendChild(desc);
-          row.appendChild(group);
+          row.appendChild(controls);
           container.appendChild(row);
         });
 
@@ -2553,7 +3401,7 @@ Eka kotebe Hospital CPD Guidelines
           document.getElementById("annexAChecklistContainer"),
           ANNEX_A_ITEMS,
           "annex_a",
-          ["Yes", "No"],
+          ["Yes", "No", "NA"],
           "annexAStatus"
         );
 
@@ -2573,6 +3421,29 @@ Eka kotebe Hospital CPD Guidelines
           field.addEventListener("input", () => {
             state.formValues[key] = field.value;
             persistState();
+          });
+        });
+
+        docStageEl.querySelectorAll("[data-copy-text]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            copyPlainText(btn.getAttribute("data-copy-text"), btn);
+          });
+        });
+
+        docStageEl.querySelectorAll("[data-copy-template='annexB']").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const f = state.formValues;
+            const summaryText = [
+              "ANNEX-B: GRAND ROUND SESSIONS / CASE MANAGEMENT REPORTING FORMAT",
+              `Hospital/Facility: ${f.b_facility || ""}`,
+              `Department: ${f.b_dept || ""}`,
+              `Title: ${f.b_title || ""}`,
+              `Venue: ${f.b_venue || ""} | Date: ${f.b_date || ""} | Duration: ${f.b_dur || ""}`,
+              `Presenter(s): ${f.b_presenter || ""} | Moderator(s): ${f.b_moderator || ""}`,
+              `Brief Case Summary: ${f.b_summary || ""}`,
+              `Objective(s): ${f.b_obj || ""}`
+            ].join("\n");
+            copyPlainText(summaryText, btn);
           });
         });
 
@@ -2597,6 +3468,7 @@ Eka kotebe Hospital CPD Guidelines
             for (let i = 1; i <= ANNEX_A_ITEMS.length; i++) {
               delete state.checklistChecked[`annex_a_${i}`];
               delete state.checklistChoice[`annex_a_${i}`];
+              delete state.checklistRemark[`annex_a_${i}`];
             }
             persistState();
             hydrateInteractiveElements();
@@ -2620,6 +3492,7 @@ Eka kotebe Hospital CPD Guidelines
             for (let i = 1; i <= APPENDIX_H_ITEMS.length; i++) {
               delete state.checklistChecked[`app_h_${i}`];
               delete state.checklistChoice[`app_h_${i}`];
+              delete state.checklistRemark[`app_h_${i}`];
             }
             Object.keys(state.formValues).forEach((k) => {
               if (k.startsWith("h_")) delete state.formValues[k];
@@ -2632,13 +3505,16 @@ Eka kotebe Hospital CPD Guidelines
       }
 
       /* --------------------------------------------------------------------
-         5. SEARCH WITH SAFE TEXT-NODE HIGHLIGHTING & PREV/NEXT NAVIGATION
+         6. REAL-TIME SEARCH & HIGHLIGHTING ENGINE
          -------------------------------------------------------------------- */
       function clearSearchHighlights() {
         docStageEl.querySelectorAll("mark.cpd-mark").forEach((mark) => {
           const parent = mark.parentNode;
           if (!parent) return;
-          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
           parent.normalize();
         });
         docStageEl.querySelectorAll(".section-card.search-hit").forEach((card) => {
@@ -2650,8 +3526,19 @@ Eka kotebe Hospital CPD Guidelines
         const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
           acceptNode(node) {
             if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-            const pTag = node.parentElement ? node.parentElement.tagName : "";
-            if (pTag === "SCRIPT" || pTag === "STYLE" || pTag === "MARK" || pTag === "INPUT" || pTag === "TEXTAREA") {
+            const el = node.parentElement;
+            if (!el) return NodeFilter.FILTER_REJECT;
+            const tag = el.tagName;
+            if (
+              tag === "SCRIPT" ||
+              tag === "STYLE" ||
+              tag === "MARK" ||
+              tag === "INPUT" ||
+              tag === "TEXTAREA" ||
+              tag === "SELECT" ||
+              tag === "BUTTON" ||
+              el.closest(".interactive-box")
+            ) {
               return NodeFilter.FILTER_REJECT;
             }
             return NodeFilter.FILTER_ACCEPT;
@@ -2668,6 +3555,7 @@ Eka kotebe Hospital CPD Guidelines
         const qLen = queryLower.length;
 
         nodes.forEach((txtNode) => {
+          if (!txtNode.parentNode) return;
           const raw = txtNode.nodeValue;
           const lower = raw.toLowerCase();
           let pos = lower.indexOf(queryLower);
@@ -2768,17 +3656,17 @@ Eka kotebe Hospital CPD Guidelines
       }
 
       /* --------------------------------------------------------------------
-         6. GUIDELINE RENDERING & SWITCHING
+         7. GUIDELINE RENDERING & NAVIGATION
          -------------------------------------------------------------------- */
       function renderActiveGuideline(scrollTop = false, reRunSearch = true) {
         const doc = CPD_DOCUMENTS[state.activeDoc] || CPD_DOCUMENTS.directive;
 
-        document.querySelectorAll(".doc-tab").forEach((tab) => {
-          tab.setAttribute("aria-selected", String(tab.dataset.doc === doc.id));
+        document.querySelectorAll(".doc-pill").forEach((pill) => {
+          pill.setAttribute("aria-selected", String(pill.dataset.doc === doc.id));
         });
 
         const chipsHtml = doc.chips
-          .map((chip, i) => `<span class="meta-chip ${i === 1 ? "accent" : ""}">${escapeHtml(chip)}</span>`)
+          .map((chip, i) => `<span class="meta-chip ${i === 1 ? "teal" : i === 2 ? "emerald" : ""}">${escapeHtml(chip)}</span>`)
           .join("");
 
         const cardsHtml = doc.sections
@@ -2805,10 +3693,6 @@ Eka kotebe Hospital CPD Guidelines
           })
           .join("");
 
-        docStageEl.style.display = "block";
-        docStageEl.style.opacity = "1";
-        docStageEl.style.visibility = "visible";
-
         docStageEl.innerHTML = `
           <div class="doc-hero">
             <div class="doc-hero-meta">${chipsHtml}</div>
@@ -2825,8 +3709,9 @@ Eka kotebe Hospital CPD Guidelines
           });
         });
 
-        renderToc(doc);
+        renderSidebarToc();
         hydrateInteractiveElements();
+        syncHeaderOffset();
 
         if (scrollTop) {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2837,105 +3722,125 @@ Eka kotebe Hospital CPD Guidelines
         }
       }
 
-      function switchGuideline(docId, targetSectionId = null) {
+      function switchGuideline(docId, targetId = null) {
         if (!CPD_DOCUMENTS[docId]) return;
         state.activeDoc = docId;
         state.tocGroupExpanded[docId] = true;
-        if (targetSectionId) {
-          state.activeSectionId = targetSectionId;
+        if (targetId) {
+          state.activeSectionId = targetId;
+          state.readSections[targetId] = true;
         }
         persistState();
-        renderActiveGuideline(!targetSectionId, true);
+        renderActiveGuideline(!targetId, true);
 
-        if (targetSectionId) {
-          const el = document.getElementById(targetSectionId);
-          scrollElementIntoClearView(el);
+        if (targetId) {
+          scrollElementIntoClearView(document.getElementById(targetId));
         }
       }
 
       /* --------------------------------------------------------------------
-         7. EVENT LISTENERS & INITIALIZATION
+         8. EVENT LISTENERS & INITIALIZATION
          -------------------------------------------------------------------- */
-      document.querySelectorAll(".doc-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          switchGuideline(tab.dataset.doc);
+      sidebarToggleBtnEl.addEventListener("click", () => toggleSidebar());
+      sidebarBackdropEl.addEventListener("click", () => toggleSidebar(true));
+
+      autoHideSidebarToggleEl.addEventListener("change", () => {
+        state.autoHideSidebar = autoHideSidebarToggleEl.checked;
+        persistState();
+      });
+
+      document.querySelectorAll(".hub-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchSidebarHubTab(btn.dataset.hub);
         });
       });
 
-      window.addEventListener("keydown", (e) => {
-        if (e.altKey && !e.ctrlKey && !e.metaKey) {
-          if (e.key === "1") {
-            e.preventDefault();
-            switchGuideline("directive");
-          } else if (e.key === "2") {
-            e.preventDefault();
-            switchGuideline("cat2");
-          } else if (e.key === "3") {
-            e.preventDefault();
-            switchGuideline("digital");
-          }
-        }
+      document.querySelectorAll(".doc-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          switchGuideline(pill.dataset.doc);
+        });
       });
 
       themeToggleBtnEl.addEventListener("click", () => {
         applyTheme(state.theme === "dark" ? "light" : "dark");
       });
 
-      toggleTocBtnEl.addEventListener("click", () => {
-        state.tocCollapsed = !state.tocCollapsed;
-        applyTocState();
-        persistState();
-      });
-
-      tocFilterInputEl.addEventListener("input", () => {
-        renderToc(CPD_DOCUMENTS[state.activeDoc] || CPD_DOCUMENTS.directive);
-      });
+      tocFilterInputEl.addEventListener("input", () => renderSidebarToc());
 
       searchInputEl.addEventListener("input", () => {
-        runSearch(true);
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => runSearch(true), 40);
+      });
+
+      searchInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+          if (searchMatches.length === 0) runSearch(true);
+          if (searchMatches.length > 0) {
+            selectSearchMatch(e.shiftKey ? currentMatchIndex - 1 : currentMatchIndex + 1, true);
+          }
+        } else if (e.key === "Escape") {
+          if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+          searchInputEl.value = "";
+          runSearch(false);
+        }
       });
 
       clearSearchBtnEl.addEventListener("click", () => {
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
         searchInputEl.value = "";
         runSearch(false);
         searchInputEl.focus();
       });
 
-      prevMatchBtnEl.addEventListener("click", () => {
-        selectSearchMatch(currentMatchIndex - 1, true);
-      });
-
-      nextMatchBtnEl.addEventListener("click", () => {
-        selectSearchMatch(currentMatchIndex + 1, true);
-      });
+      prevMatchBtnEl.addEventListener("click", () => selectSearchMatch(currentMatchIndex - 1, true));
+      nextMatchBtnEl.addEventListener("click", () => selectSearchMatch(currentMatchIndex + 1, true));
 
       searchAllDocsToggleEl.addEventListener("change", () => {
-        if (searchInputEl.value.trim()) {
-          runSearch(true);
+        if (searchInputEl.value.trim()) runSearch(true);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.altKey && !e.ctrlKey && !e.metaKey) {
+          const key = e.key.toLowerCase();
+          if (key === "s") {
+            e.preventDefault();
+            if (state.fullReading) toggleFullReading(false);
+            toggleSidebar();
+          } else if (key === "1") {
+            e.preventDefault();
+            switchGuideline("directive");
+          } else if (key === "2") {
+            e.preventDefault();
+            switchGuideline("cat2");
+          } else if (key === "3") {
+            e.preventDefault();
+            switchGuideline("digital");
+          }
+        } else if (e.key === "Escape") {
+          if (state.fullReading) {
+            toggleFullReading(false);
+          } else if (window.innerWidth <= 1024 && !state.sidebarCollapsed) {
+            toggleSidebar(true);
+          }
         }
       });
 
-      openBookmarksBtnEl.addEventListener("click", () => {
-        renderBookmarksModal();
-        bookmarksModalEl.classList.add("open");
-      });
+      window.addEventListener("resize", syncHeaderOffset);
 
-      closeBookmarksBtnEl.addEventListener("click", () => {
-        bookmarksModalEl.classList.remove("open");
-      });
-
-      bookmarksModalEl.addEventListener("click", (e) => {
-        if (e.target === bookmarksModalEl) {
-          bookmarksModalEl.classList.remove("open");
-        }
-      });
-
-      // Immediate startup execution
+      // Boot sequence
       loadSavedState();
       applyTheme(state.theme);
-      applyTocState();
-      updateBookmarkCount();
+      applyFullReadingState();
+      autoHideSidebarToggleEl.checked = Boolean(state.autoHideSidebar);
+      applySidebarState();
+      switchSidebarHubTab(state.activeHubTab);
+      renderSidebarAnnexes();
+      renderSidebarCeuTracker();
+      renderSidebarBookmarks();
       renderActiveGuideline(false, false);
+      syncHeaderOffset();
     })();
   </script>
 </body>
